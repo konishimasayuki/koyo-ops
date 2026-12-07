@@ -11,7 +11,7 @@ export default withAuth(async (req, res, me) => {
 
   if (req.method === 'POST') {
     if (me.role !== 'admin') return send(res, 403, { error: '管理者のみ追加できます' });
-    const { username, name, password, role } = body(req);
+    const { username, name, password, role, rental } = body(req);
     const uname = String(username || '').trim();
     if (!uname || !password) return send(res, 400, { error: 'ログインIDとパスワードは必須です' });
     if (!/^[A-Za-z0-9._-]{1,32}$/.test(uname)) return send(res, 400, { error: 'ログインIDは半角英数字と . _ - で入力してください' });
@@ -21,6 +21,7 @@ export default withAuth(async (req, res, me) => {
       username: uname,
       name: String(name || uname).trim(),
       role: role === 'admin' ? 'admin' : 'member',
+      rental: rental === true,
       password: hashPassword(password),
       createdAt: now(),
     };
@@ -29,13 +30,14 @@ export default withAuth(async (req, res, me) => {
   }
 
   if (req.method === 'PUT') {
-    const { id, name, role, password } = body(req);
+    const { id, name, role, password, rental } = body(req);
     const targetId = id || me.id;
     if (targetId !== me.id && me.role !== 'admin') return send(res, 403, { error: '自分以外のユーザーは変更できません' });
     const user = await r.get(key('user', targetId));
     if (!user) return send(res, 404, { error: 'ユーザーが見つかりません' });
     if (name !== undefined) user.name = String(name).trim() || user.name;
     if (role !== undefined && me.role === 'admin' && targetId !== me.id) user.role = role === 'admin' ? 'admin' : 'member';
+    if (rental !== undefined && me.role === 'admin') user.rental = rental === true;
     if (password) user.password = hashPassword(password);
     await r.set(key('user', user.id), user);
     return send(res, 200, { user: publicUser(user) });

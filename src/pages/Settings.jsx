@@ -72,7 +72,7 @@ export default function Settings({ me, onMeChange, onAuthError }) {
 }
 
 function AddUser({ onAdded, onError }) {
-  const [f, setF] = useState({ username: '', name: '', password: '', role: 'member' });
+  const [f, setF] = useState({ username: '', name: '', password: '', role: 'member', rental: false });
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
   const submit = async (e) => {
@@ -81,7 +81,7 @@ function AddUser({ onAdded, onError }) {
     try {
       const r = await api.addUser(f);
       onAdded(r.user);
-      setF({ username: '', name: '', password: '', role: 'member' });
+      setF({ username: '', name: '', password: '', role: 'member', rental: false });
     } catch (e2) {
       onError(e2);
     } finally {
@@ -112,7 +112,11 @@ function AddUser({ onAdded, onError }) {
           </select>
         </label>
       </div>
-      <p className="muted small">ログインIDは半角英数字です。管理者は、ユーザーの追加・削除とタスク設定の変更ができます。</p>
+      <label className="switch">
+        <input type="checkbox" checked={f.rental || f.role === 'admin'} disabled={f.role === 'admin'} onChange={(e) => setF((x) => ({ ...x, rental: e.target.checked }))} />
+        レンタル掲載を編集できる（車・料金・公開）
+      </label>
+      <p className="muted small">ログインIDは半角英数字です。管理者は、ユーザーの追加・削除とタスク設定の変更ができ、レンタル掲載も編集できます。</p>
       <div className="card-foot">
         <button type="submit" className="btn gold" disabled={busy}>
           {busy ? '追加中…' : '追加する'}
@@ -129,6 +133,15 @@ function UserList({ users, me, isAdmin, onChanged, onFlash, onError }) {
     try {
       await api.deleteUser(u.id);
       onFlash(`${u.name}さんを削除しました`);
+      onChanged();
+    } catch (e) {
+      onError(e);
+    }
+  };
+  const toggleRental = async (u) => {
+    try {
+      await api.updateUser({ id: u.id, rental: !u.rental });
+      onFlash(`${u.name}さんのレンタル編集権限を${u.rental ? '外しました' : '付けました'}`);
       onChanged();
     } catch (e) {
       onError(e);
@@ -160,8 +173,14 @@ function UserList({ users, me, isAdmin, onChanged, onFlash, onError }) {
               <span>@{u.username}</span>
             </div>
             <span className={`role ${u.role}`}>{u.role === 'admin' ? '管理者' : 'メンバー'}</span>
+            {u.rental && u.role !== 'admin' && <span className="role rental">レンタル編集</span>}
             {isAdmin && u.id !== me.id && (
               <div className="u-actions">
+                {u.role !== 'admin' && (
+                  <button type="button" className="btn ghost sm" onClick={() => toggleRental(u)}>
+                    {u.rental ? 'レンタル権限を外す' : 'レンタル権限を付ける'}
+                  </button>
+                )}
                 <button type="button" className="btn ghost sm" onClick={() => toggleRole(u)}>
                   {u.role === 'admin' ? 'メンバーにする' : '管理者にする'}
                 </button>

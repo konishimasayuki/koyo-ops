@@ -35,7 +35,7 @@ export function verifyPassword(password, stored) {
 
 export function publicUser(u) {
   if (!u) return null;
-  return { id: u.id, username: u.username, name: u.name, role: u.role, createdAt: u.createdAt };
+  return { id: u.id, username: u.username, name: u.name, role: u.role, rental: u.role === 'admin' || u.rental === true, createdAt: u.createdAt };
 }
 
 // 一覧はMGETでまとめて取得する

@@ -63,4 +63,13 @@ export const api = {
   addVehicle: (v) => request('/api/vehicles', { method: 'POST', data: v }),
   updateVehicle: (v) => request('/api/vehicles', { method: 'PUT', data: v }),
   deleteVehicle: (id) => request(`/api/vehicles?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  rental: () => request('/api/rental'),
+  addRentalCar: (c) => request('/api/rental', { method: 'POST', data: c }),
+  updateRentalCar: (c) => request('/api/rental', { method: 'PUT', data: c }),
+  deleteRentalCar: (id) => request(`/api/rental?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  orderRentalCars: (ids) => request('/api/rental?action=order', { method: 'POST', data: { ids } }),
+  seedRental: () => request('/api/rental?action=seed', { method: 'POST', data: {} }),
+  saveRentalSettings: (s) => request('/api/rental?action=settings', { method: 'PUT', data: s }),
+  putRentalPhoto: (id, data) => request(`/api/rental?action=photo&id=${encodeURIComponent(id)}`, { method: 'PUT', data: { data } }),
+  deleteRentalPhoto: (id) => request(`/api/rental?action=photo&id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };

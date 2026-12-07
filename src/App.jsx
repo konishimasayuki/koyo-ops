@@ -8,15 +8,28 @@ import Calendar from './pages/Calendar.jsx';
 import Companies from './pages/Companies.jsx';
 import Docs from './pages/Docs.jsx';
 import Login from './pages/Login.jsx';
+import Rental from './pages/Rental.jsx';
 import Settings from './pages/Settings.jsx';
 import Sites from './pages/Sites.jsx';
 import Tasks from './pages/Tasks.jsx';
 import Vehicles from './pages/Vehicles.jsx';
 
-const PAGES = { ai: 'AI社員', tasks: '業務タスク', vehicles: '車両一覧', sites: 'HP閲覧', docs: '各種資料', companies: '会社情報', calendar: 'カレンダー', settings: '設定' };
+const ALL_PAGES = {
+  ai: 'AI社員',
+  tasks: '業務タスク',
+  vehicles: '車両一覧',
+  rental: 'レンタル掲載',
+  sites: 'HP閲覧',
+  docs: '各種資料',
+  companies: '会社情報',
+  calendar: 'カレンダー',
+  settings: '設定',
+};
+// レンタル掲載は、権限のあるユーザーだけに出す
+const pagesFor = (user) => Object.fromEntries(Object.entries(ALL_PAGES).filter(([k]) => k !== 'rental' || user?.rental));
 const pageFromHash = () => {
   const p = window.location.hash.replace('#/', '');
-  return PAGES[p] ? p : 'tasks';
+  return ALL_PAGES[p] ? p : 'tasks';
 };
 
 export default function App() {
@@ -56,17 +69,21 @@ export default function App() {
   if (checking) return <Splash />;
   if (!user) return <Login onLogin={setUser} />;
 
+  const PAGES = pagesFor(user);
+  const shownPage = PAGES[page] ? page : 'tasks';
+
   return (
     <ConfirmProvider>
-      <Layout user={user} page={page} pages={PAGES} onNavigate={go} onLogout={logout}>
-        {page === 'ai' && <AiStaff me={user} onAuthError={onAuthError} />}
-        {page === 'tasks' && <Tasks me={user} onAuthError={onAuthError} />}
-        {page === 'vehicles' && <Vehicles onAuthError={onAuthError} />}
-        {page === 'sites' && <Sites />}
-        {page === 'docs' && <Docs onAuthError={onAuthError} />}
-        {page === 'companies' && <Companies me={user} onAuthError={onAuthError} />}
-        {page === 'calendar' && <Calendar onAuthError={onAuthError} />}
-        {page === 'settings' && <Settings me={user} onMeChange={setUser} onAuthError={onAuthError} />}
+      <Layout user={user} page={shownPage} pages={PAGES} onNavigate={go} onLogout={logout}>
+        {shownPage === 'ai' && <AiStaff me={user} onAuthError={onAuthError} />}
+        {shownPage === 'tasks' && <Tasks me={user} onAuthError={onAuthError} />}
+        {shownPage === 'vehicles' && <Vehicles onAuthError={onAuthError} />}
+        {shownPage === 'rental' && <Rental onAuthError={onAuthError} />}
+        {shownPage === 'sites' && <Sites />}
+        {shownPage === 'docs' && <Docs onAuthError={onAuthError} />}
+        {shownPage === 'companies' && <Companies me={user} onAuthError={onAuthError} />}
+        {shownPage === 'calendar' && <Calendar onAuthError={onAuthError} />}
+        {shownPage === 'settings' && <Settings me={user} onMeChange={setUser} onAuthError={onAuthError} />}
       </Layout>
     </ConfirmProvider>
   );

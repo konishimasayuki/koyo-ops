@@ -47,6 +47,12 @@ const ICONS = {
       <circle cx="17" cy="16.5" r="1.8" />
     </svg>
   ),
+  rental: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="8" cy="12" r="3.5" />
+      <path d="M11.5 12H21M17 12v3M20 12v2.5" />
+    </svg>
+  ),
   sites: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />

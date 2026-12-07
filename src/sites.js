@@ -14,6 +14,7 @@ export const SITES = [
   {
     company: 'HayateX',
     items: [
+      { slug: 'hayatex-rental', name: 'レンタカーHP', note: '車・料金・公開は「レンタル掲載」から管理' },
       { slug: 'hayatex-taxi', name: 'タクシー（国内）HP', note: '予約・料金・観光タクシー' },
       { slug: 'hayatex-charter', name: '貸切タクシーHP', note: '空港送迎・VIP・観光の貸切' },
       { slug: 'hayatex-taxi-global', name: 'タクシー（海外）HP', note: '英語・繁体字・韓国語' },

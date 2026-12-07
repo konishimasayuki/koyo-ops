@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HayateXレンタカー｜阿蘇くまもと空港・菊池エリアのハイクラスレンタカー</title>
+<meta name="description" content="HayateX株式会社のレンタカー。アルファード・ヴェルファイア・メルセデス・ベンツ・ハイエースを、阿蘇くまもと空港での受け渡しにも対応してお貸しします。">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1f3a;
+  --navy2: #14335e;
+  --gold: #c9a45c;
+  --gold-ink: #8a6720;
+  --sky: #edf2f7;
+  --ink: #15202e;
+  --mute: #5a6676;
+  --line: #d7dee7;
+  --white: #ffffff;
+  --red: #b4372f;
+  --jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --num: "Barlow Condensed", "Zen Kaku Gothic New", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; font-family: var(--jp); color: var(--ink); background: var(--white); line-height: 1.75; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; display: block; }
+a { color: var(--navy2); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h2 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.35; margin: 0 0 10px; font-weight: 900; letter-spacing: .02em; }
+.lead { color: var(--mute); margin: 0 0 28px; max-width: 46em; }
+section { padding: 72px 0; }
+.alt { background: var(--sky); }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1px solid transparent; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: #d8b673; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy2); }
+.btn-line { background: #fff; color: var(--navy); border-color: var(--line); }
+.btn-line:hover { border-color: var(--navy); }
+
+/* ---------- header ---------- */
+.hd { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+.hd-in { display: flex; align-items: center; gap: 24px; height: 72px; }
+.hd-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+.hd-logo img { height: 30px; width: auto; }
+.hd-logo span { font-size: 13px; font-weight: 700; border-left: 1px solid var(--line); padding-left: 12px; white-space: nowrap; }
+.gnav { display: flex; gap: 4px; margin-left: auto; }
+.gnav a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px; padding: 10px 12px; border-radius: 6px; }
+.gnav a:hover { background: var(--sky); }
+.hd-tel { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; text-decoration: none; color: var(--navy); }
+.hd-tel b { font-family: var(--num); font-size: 24px; letter-spacing: .02em; }
+.hd-tel small { font-size: 11px; color: var(--mute); }
+.menu-btn { display: none; margin-left: auto; width: 48px; height: 48px; border: 1px solid var(--line); background: #fff; border-radius: 6px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--navy); margin: 4px auto; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; background: var(--navy); color: #fff; padding: 64px 0 150px; overflow: hidden; }
+.hero-wind { position: absolute; inset: 0; pointer-events: none; }
+.hero-in { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+.hero h1 .ln { display: inline-block; }
+.hero h1 { font-size: clamp(28px, 3.7vw, 46px); line-height: 1.3; margin: 0 0 18px; font-weight: 900; letter-spacing: .02em; }
+.hero p { color: #cfd8e5; margin: 0 0 26px; font-size: 16px; max-width: 30em; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.hero-facts li { border: 1px solid rgba(201,164,92,.55); color: #f3e6c8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+.hero-car { position: relative; }
+.hero-car img { width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes drive { from { transform: translateX(90px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- search ---------- */
+.search { position: relative; z-index: 2; margin-top: -110px; }
+.search-card { background: #fff; border-radius: 10px; box-shadow: 0 18px 48px rgba(11,31,58,.18); padding: 26px; }
+.search-card h2 { font-size: 20px; margin: 0 0 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.search-card h2 small { font-size: 13px; color: var(--gold-ink); font-weight: 700; }
+.steps { display: grid; grid-template-columns: 1.35fr 1fr 1.5fr; gap: 18px; }
+.step { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.step-h { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+.step-h i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--num); font-size: 16px; }
+.dt { display: grid; grid-template-columns: 44px 1fr 92px; gap: 8px; align-items: center; font-size: 13px; }
+.dt label { color: var(--mute); font-weight: 700; }
+.fld { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; font-size: 15px; }
+.fld:focus { outline: none; border-color: var(--navy2); box-shadow: 0 0 0 3px rgba(20,51,94,.15); }
+.choice { display: grid; gap: 8px; }
+.choice label, .types label { position: relative; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; cursor: pointer; font-size: 14px; }
+.choice input, .types input { position: absolute; opacity: 0; pointer-events: none; }
+.choice label:has(input:checked), .types label:has(input:checked) { border-color: var(--navy); background: #eef3fa; box-shadow: inset 0 0 0 1px var(--navy); }
+.choice label:has(input:focus-visible), .types label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.choice small { display: block; color: var(--mute); font-size: 12px; line-height: 1.4; }
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.types label { font-size: 13px; font-weight: 700; padding: 9px 10px; }
+.search-go { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+.search-go p { margin: 0; font-size: 13px; color: var(--mute); }
+.search-go .btn { min-width: 280px; font-size: 16px; }
+.err { color: var(--red); font-size: 14px; font-weight: 700; margin: 10px 0 0; }
+
+.results { margin-top: 22px; display: none; }
+.results.show { display: block; }
+.res-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.res-head b { font-size: 18px; }
+.res-head span { color: var(--mute); font-size: 14px; }
+.res-list { display: grid; gap: 12px; }
+.res { display: grid; grid-template-columns: 180px 1fr auto; gap: 18px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: #fff; }
+.res img { width: 180px; height: 96px; object-fit: contain; }
+.res h3 { margin: 0; font-size: 17px; }
+.res p { margin: 2px 0 0; color: var(--mute); font-size: 13px; }
+.res-price { text-align: right; }
+.res-price span { white-space: nowrap; }
+.res-price b { font-family: var(--num); font-size: 34px; color: var(--navy); letter-spacing: .01em; }
+.res-price small { display: block; font-size: 12px; color: var(--mute); }
+
+/* ---------- reasons ---------- */
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.reason { border-top: 3px solid var(--navy); padding-top: 18px; }
+.reason h3 { margin: 0 0 6px; font-size: 18px; }
+.reason p { margin: 0; color: var(--mute); font-size: 15px; }
+
+/* ---------- news ---------- */
+.news { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; }
+.news h2 { font-size: 22px; }
+.news ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.news li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.news time { font-family: var(--num); font-size: 17px; color: var(--mute); }
+
+/* ---------- fleet ---------- */
+.fleet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.car { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.car-img { background: linear-gradient(180deg, #f6f8fb, #e6ecf3); height: 170px; display: grid; place-items: center; padding: 10px 16px; }
+.car-img img { max-height: 150px; width: auto; }
+.car-img svg { width: 70%; color: #9fb0c6; }
+.car-body { padding: 16px 18px 18px; display: grid; gap: 10px; flex: 1; }
+.car-cls { font-size: 12px; font-weight: 700; color: var(--gold-ink); }
+.car h3 { margin: -6px 0 0; font-size: 19px; }
+.car-spec { display: flex; gap: 14px; font-size: 13px; color: var(--mute); }
+.car-spec b { color: var(--ink); }
+.ptable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ptable th { text-align: left; font-weight: 500; color: var(--mute); padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.ptable td { text-align: right; padding: 6px 0; border-bottom: 1px dashed var(--line); font-family: var(--num); font-size: 21px; font-weight: 700; color: var(--navy); }
+.ptable td small { font-family: var(--jp); font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 2px; }
+.car .btn { margin-top: auto; }
+.note { font-size: 13px; color: var(--mute); margin: 18px 0 0; }
+
+/* ---------- plans ---------- */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.plan { background: var(--navy); color: #fff; border-radius: 10px; padding: 22px 20px; display: grid; gap: 8px; align-content: start; position: relative; overflow: hidden; }
+.plan::after { content: ""; position: absolute; right: -40px; bottom: -62px; width: 160px; height: 90px; border-top: 10px solid rgba(201,164,92,.35); border-radius: 50% 50% 0 0; transform: rotate(-18deg); }
+.plan .tag { justify-self: start; font-size: 12px; font-weight: 700; background: var(--gold); color: var(--navy); padding: 2px 10px; border-radius: 4px; }
+.plan h3 { margin: 4px 0 0; font-size: 19px; }
+.plan p { margin: 0; color: #cfd8e5; font-size: 14px; position: relative; z-index: 1; }
+.plan b.big { font-family: var(--num); font-size: 38px; color: var(--gold); line-height: 1.1; }
+
+/* ---------- shop ---------- */
+.shop { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.shop-photo { border-radius: 10px; overflow: hidden; position: relative; }
+.shop-photo figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(11,31,58,.85); color: #fff; font-size: 13px; padding: 4px 10px; border-radius: 4px; }
+.shop dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid var(--line); }
+.shop dt, .shop dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.shop dt { font-weight: 700; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.pick div { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: #fff; }
+.pick h3 { margin: 0 0 4px; font-size: 16px; }
+.pick p { margin: 0; font-size: 14px; color: var(--mute); }
+
+/* ---------- guide / faq ---------- */
+.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: start; }
+details { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 700; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .2s; flex: none; margin-top: -4px; }
+details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.dbody { padding: 0 18px 16px; font-size: 15px; color: #2e3a49; }
+.dbody ul { margin: 0; padding-left: 1.2em; }
+.dbody table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; }
+.dbody th, .dbody td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.dbody th { background: var(--sky); }
+.faq { display: grid; gap: 10px; max-width: 860px; }
+
+/* ---------- business ---------- */
+.biz { background: var(--navy); color: #fff; }
+.biz-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+.biz p { color: #cfd8e5; margin: 0 0 18px; }
+.biz ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.biz li { border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 14px 16px; }
+.biz li b { display: block; color: var(--gold); }
+.biz li span { font-size: 14px; color: #cfd8e5; }
+
+/* ---------- footer ---------- */
+.ft { background: #071427; color: #b9c4d3; padding: 48px 0 28px; font-size: 14px; }
+.ft-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+.ft img { height: 28px; width: auto; margin-bottom: 12px; }
+.ft h3 { color: #fff; font-size: 14px; margin: 0 0 10px; }
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ft a { color: #b9c4d3; text-decoration: none; }
+.ft a:hover { color: #fff; text-decoration: underline; }
+.copy { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 18px; font-size: 12px; }
+
+/* ---------- reserve dialog ---------- */
+dialog { border: 0; border-radius: 12px; padding: 0; width: min(620px, 100% - 24px); max-height: calc(100% - 24px); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(7,20,39,.6); }
+.dlg { padding: 24px; display: grid; gap: 14px; }
+.dlg-h { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dlg-h h2 { font-size: 21px; margin: 0; }
+.x { width: 44px; height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 50%; font-size: 22px; cursor: pointer; flex: none; }
+.sum { background: var(--sky); border-radius: 8px; padding: 12px 14px; font-size: 14px; display: grid; gap: 2px; }
+.sum b { font-family: var(--num); font-size: 26px; color: var(--navy); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.form .full { grid-column: 1 / -1; }
+.form .req::after { content: "必須"; margin-left: 6px; font-size: 11px; color: #fff; background: var(--red); padding: 1px 6px; border-radius: 3px; }
+.done { display: none; }
+.done.show { display: grid; gap: 10px; }
+.done textarea { min-height: 160px; font-size: 13px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 980px) {
+  .gnav, .hd-tel { display: none; }
+  .menu-btn { display: block; }
+  .gnav.open { display: grid; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px 16px; gap: 2px; }
+  .gnav.open a { padding: 14px 8px; border-bottom: 1px solid var(--sky); }
+  .hero { padding: 40px 0 130px; }
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-car img { width: 100%; margin: 0; }
+  .steps { grid-template-columns: 1fr; }
+  .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reasons { grid-template-columns: 1fr; gap: 18px; }
+  .shop, .biz-in, .ft-in { grid-template-columns: 1fr; }
+  .news { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 640px) {
+  section { padding: 52px 0; }
+  .hd-logo span { display: none; }
+  .search-card { padding: 18px 14px; }
+  .search-go .btn { width: 100%; min-width: 0; }
+  .fleet, .plans, .guide, .pick { grid-template-columns: 1fr; }
+  .res { grid-template-columns: 96px 1fr; gap: 10px 12px; }
+  .res img { width: 96px; height: 60px; }
+  .res-price { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 10px; }
+  .news li { grid-template-columns: 1fr; gap: 0; }
+  .form { grid-template-columns: 1fr; }
+  .shop dl { grid-template-columns: 96px 1fr; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top" aria-label="HayateXレンタカー トップへ"><img src="img/logo.webp" alt="HayateX株式会社"><span>レンタカー</span></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="#fleet">車種・料金</a>
+      <a href="#plans">プラン</a>
+      <a href="#shop">店舗・送迎</a>
+      <a href="#guide">ご利用ガイド</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#business">法人のお客様</a>
+    </nav>
+    <a class="hd-tel" id="hdTel" href="#shop"><b data-contact="tel">TEL 準備中</b><small data-contact="hours">受付時間 準備中</small></a>
+    <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav" id="menuBtn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="hero-wind" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-60 520 C 380 470, 820 300, 1500 90" stroke="#c9a45c" stroke-width="22" fill="none" opacity=".55"/>
+      <path d="M-60 585 C 420 540, 900 380, 1500 190" stroke="#ffffff" stroke-width="10" fill="none" opacity=".10"/>
+      <path d="M-60 455 C 300 420, 700 300, 1500 20" stroke="#ffffff" stroke-width="4" fill="none" opacity=".12"/>
+    </svg>
+    <div class="wrap hero-in">
+      <div>
+        <h1><span class="ln">阿蘇くまもと空港から、</span><span class="ln">上質な一台で走り出す。</span></h1>
+        <p>ハイクラスのミニバンやセダン、10人乗りのワゴンまで。菊池・大津を拠点に、空港での受け渡しにも対応するレンタカーです。</p>
+        <ul class="hero-facts">
+          <li>空港から車で約30分</li>
+          <li>ハイクラス車が中心</li>
+          <li>運転手付きはハイヤーで</li>
+        </ul>
+      </div>
+      <div class="hero-car"><img src="img/hero.webp" alt="ヴェルファイア"></div>
+    </div>
+  </div>
+
+  <div class="wrap search">
+    <form class="search-card" id="searchForm" novalidate>
+      <h2>空き状況と料金を調べる <small>Web予約の料金です</small></h2>
+      <div class="steps">
+        <fieldset class="step" style="margin:0">
+          <legend class="sr">ご利用日時</legend>
+          <div class="step-h"><i>1</i>ご利用日時</div>
+          <div class="dt"><label for="sd">出発</label><input class="fld" type="date" id="sd" required><select class="fld" id="st" aria-label="出発時刻"></select></div>
+          <div class="dt"><label for="ed">返却</label><input class="fld" type="date" id="ed" required><select class="fld" id="et" aria-label="返却時刻"></select></div>
+        </fieldset>
+        <fieldset class="step" style="margin:0">
+          <legend class="sr">受け取り方法</legend>
+          <div class="step-h"><i>2</i>受け取り方法</div>
+          <div class="choice">
+            <label><input type="radio" name="shop" value="店舗" checked><span>店舗で受け取る<small>大津町の店舗でお渡し</small></span></label>
+            <label><input type="radio" name="shop" value="空港"><span>阿蘇くまもと空港で受け取る<small>到着便に合わせてお渡し</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="step" style="margin:0">
+          <legend class="sr">車両タイプ</legend>
+          <div class="step-h"><i>3</i>車両タイプ</div>
+          <div class="types" id="types"></div>
+        </fieldset>
+      </div>
+      <p class="err" id="searchErr" role="alert" hidden></p>
+      <div class="search-go">
+        <p>料金は税込の目安です。免責補償料・オプションは別になります。</p>
+        <button class="btn btn-navy" type="submit">料金を見る</button>
+      </div>
+      <div class="results" id="results" aria-live="polite">
+        <div class="res-head"><b id="resTitle"></b><span id="resSpan"></span></div>
+        <div class="res-list" id="resList"></div>
+      </div>
+    </form>
+  </div>
+
+  <section>
+    <div class="wrap reasons">
+      <div class="reason"><h3>空港から約30分の立地</h3><p>阿蘇くまもと空港から菊池・大津エリアへ。空港でのお渡し・ご返却にも対応しています。</p></div>
+      <div class="reason"><h3>ハイクラス車を、気軽に</h3><p>ご家族の旅行や、大切なお客様の送迎に。上質な車を、お気軽にお選びいただけます。</p></div>
+      <div class="reason"><h3>運転手付きにも対応</h3><p>運転をまかせたい日は、同じHayateX株式会社のハイヤー・観光タクシーをご案内します。</p></div>
+    </div>
+  </section>
+
+  <section class="alt" id="newsSec" style="padding:40px 0" hidden>
+    <div class="wrap news">
+      <h2>お知らせ</h2>
+      <ul id="newsList"></ul>
+    </div>
+  </section>
+
+  <section id="fleet">
+    <div class="wrap">
+      <h2>車種・料金</h2>
+      <p class="lead">すべて税込の料金です。ご利用の時間に合う料金が適用され、いちばん長い料金の時間を超える分は「延長1日」ごとに加算します。</p>
+      <div class="fleet" id="fleetGrid"></div>
+      <p class="note" id="fleetNote"></p>
+    </div>
+  </section>
+
+  <section class="alt" id="plans" hidden>
+    <div class="wrap">
+      <h2>おトクなプラン</h2>
+      <p class="lead">ご利用のしかたに合わせて選べるプランです。</p>
+      <div class="plans" id="plansGrid"></div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>店舗・送迎</h2>
+      <p class="lead">菊池郡大津町の店舗から、阿蘇くまもと空港へは車で約30分です。</p>
+      <div class="shop">
+        <figure class="shop-photo" style="margin:0"><img src="img/airport.jpg" alt="阿蘇くまもと空港の外観"><figcaption>阿蘇くまもと空港</figcaption></figure>
+        <div>
+          <dl>
+            <dt>店舗名</dt><dd data-contact="shop">HayateXレンタカー</dd>
+            <dt>運営会社</dt><dd>HayateX株式会社</dd>
+            <dt>所在地</dt><dd data-contact="address">熊本県菊池郡大津町（詳しい住所は準備中）</dd>
+            <dt>営業時間</dt><dd data-contact="hours">準備中</dd>
+            <dt>電話</dt><dd data-contact="tel">準備中</dd>
+            <dt>定休日</dt><dd data-contact="closed">準備中</dd>
+          </dl>
+          <div class="pick">
+            <div><h3>店舗でお渡し</h3><p>大津町の店舗でご出発の手続きをして、そのままお出かけいただけます。</p></div>
+            <div><h3>空港でお渡し</h3><p>到着便に合わせてスタッフが空港へお車をお持ちします。便名をお知らせください。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="guide">
+    <div class="wrap">
+      <h2>ご利用ガイド</h2>
+      <p class="lead">はじめての方へ、ご予約からご返却までの流れと、補償・お支払いについてご案内します。</p>
+      <div class="guide">
+        <details open><summary>ご予約から返却までの流れ</summary><div class="dbody"><ul><li>このページで料金を調べ、予約を申し込む</li><li>当社から予約確定のご連絡</li><li>ご出発時に運転免許証を確認し、ご契約・お支払い</li><li>ご返却時にガソリンを満タンにして、店舗または空港でご返却</li></ul></div></details>
+        <details><summary>貸渡のときに必要なもの</summary><div class="dbody"><ul><li>運転されるすべての方の運転免許証（原本）</li><li>お支払いに使うクレジットカード</li><li>外国の方は、国際運転免許証とパスポート</li></ul></div></details>
+        <details><summary>保険・補償制度</summary><div class="dbody">すべての車両が対人・対物・車両・人身傷害の保険に加入しています。万一の事故のときのお客様のご負担額を軽くする「免責補償制度」（任意・1日ごとの料金）もご用意します。補償の金額と料金は、ご予約時にご案内します。</div></details>
+        <details><summary>お支払い方法・キャンセル</summary><div class="dbody">お支払いは、ご出発時にクレジットカードまたは現金でお願いします。キャンセル料は次のとおりです。<div id="cancelBox"></div></div></details>
+        <details><summary>空港での受け渡し</summary><div class="dbody">阿蘇くまもと空港でのお渡し・ご返却に対応します。ご予約のときに便名と到着・出発の時刻をお知らせください。到着便が遅れたときも、便名がわかればお待ちします。</div></details>
+        <details><summary>付帯サービス</summary><div class="dbody"><ul><li>チャイルドシート・ジュニアシート（要予約）</li><li>ETCカードの貸出</li><li>ゴルフバッグの積載のご相談</li></ul>料金はご予約時にご案内します。</div></details>
+        <details><summary>訪日外国人のお客様へ</summary><div class="dbody">日本で運転するには、ジュネーブ条約に基づく国際運転免許証、または日本語翻訳文付きの母国の運転免許証（対象国のみ）とパスポートが必要です。英語でのご案内ページは準備中です。</div></details>
+        <details><summary>禁止事項</summary><div class="dbody"><ul><li>車内での喫煙</li><li>ご契約者以外の方の運転（追加運転者のお届けが必要です）</li><li>営業目的での人や物の運送</li></ul></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <div class="faq">
+        <details><summary>何歳から借りられますか？</summary><div class="dbody">運転免許を取得されている方なら、どなたでもお借りいただけます。ハイクラス車両は、免許取得から1年以上の方に限らせていただく予定です。</div></details>
+        <details><summary>ハイエース（10人乗り）は普通免許で運転できますか？</summary><div class="dbody">はい。乗車定員10人のハイエースは、普通自動車免許で運転できます。</div></details>
+        <details><summary>ペットは一緒に乗れますか？</summary><div class="dbody">ケージに入れていただければ、ご一緒にご乗車いただけるよう準備しています。ご予約のときにお知らせください。</div></details>
+        <details><summary>運転手付きで借りられますか？</summary><div class="dbody">レンタカーに運転手をお付けすることはできません。運転手付きをご希望の方には、同じHayateX株式会社のハイヤー・観光タクシーをご案内します。</div></details>
+        <details><summary>ガソリンは満タンで返すのですか？</summary><div class="dbody">はい、満タンにしてご返却ください。満タンでないときは、走行距離に応じた燃料代をいただきます。</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="biz" id="business">
+    <div class="wrap biz-in">
+      <div>
+        <h2>法人のお客様へ</h2>
+        <p>来客の送迎、出張、半導体関連の長期のお仕事など、法人のご利用に合わせたプランをご用意します。請求書払いのご相談もお受けします。</p>
+        <a class="btn btn-gold" href="#reserveTop" data-open-contact>法人プランを相談する</a>
+      </div>
+      <ul>
+        <li><b>月極めレンタカー</b><span>アルファード・ヴェルファイアを1か月単位で。来客用の社用車として。</span></li>
+        <li><b>来客・VIPの送迎</b><span>運転手付きは、HayateXのハイヤーでお迎えにあがります。</span></li>
+        <li><b>ハイエースの団体利用</b><span>研修・視察・ゴルフコンペなど、10人までの移動に。</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-in">
+      <div>
+        <img src="img/logo-white.webp" alt="HayateX株式会社">
+        <p style="margin:0">HayateX株式会社<br><span data-contact="address">熊本県菊池郡大津町</span><br>自家用自動車有償貸渡業 許可番号：<span data-contact="license">準備中</span></p>
+      </div>
+      <div>
+        <h3>ご利用案内</h3>
+        <ul><li><a href="#fleet">車種・料金</a></li><li><a href="#plans">おトクなプラン</a></li><li><a href="#shop">店舗・送迎</a></li><li><a href="#guide">ご利用ガイド</a></li><li><a href="#faq">よくある質問</a></li></ul>
+      </div>
+      <div>
+        <h3>会社・規約</h3>
+        <ul><li><a href="#business">法人のお客様へ</a></li><li><span>貸渡約款（準備中）</span></li><li><span>特定商取引法に基づく表記（準備中）</span></li><li><span>プライバシーポリシー（準備中）</span></li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 HayateX Co., Ltd.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <div class="dlg-h"><h2 id="dlgTitle">予約を申し込む</h2><button class="x" type="button" aria-label="閉じる" data-close>×</button></div>
+    <div class="sum" id="dlgSum"></div>
+    <form class="form" id="reserveForm" novalidate>
+      <label class="full"><span class="req">お名前</span><input class="fld" name="name" autocomplete="name" required></label>
+      <label><span class="req">電話番号</span><input class="fld" name="tel" type="tel" autocomplete="tel" required></label>
+      <label><span>メールアドレス</span><input class="fld" name="mail" type="email" autocomplete="email"></label>
+      <label><span>ご利用人数</span><select class="fld" name="people"><option>1〜2名</option><option>3〜4名</option><option>5〜7名</option><option>8〜10名</option></select></label>
+      <label><span>到着便名（空港受け取りの方）</span><input class="fld" name="flight" placeholder="例）JL1803"></label>
+      <label class="full"><span>ご要望</span><textarea class="fld" name="memo" rows="3" placeholder="チャイルドシートが必要、など"></textarea></label>
+      <p class="err full" id="formErr" role="alert" hidden></p>
+      <div class="full" style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+        <button class="btn btn-line" type="button" data-close>やめる</button>
+        <button class="btn btn-navy" type="submit">申し込む</button>
+      </div>
+    </form>
+    <div class="done" id="done">
+      <p style="margin:0;font-weight:700">申し込み内容をまとめました。</p>
+      <p style="margin:0;font-size:14px;color:var(--mute)" id="doneMsg"></p>
+      <textarea class="fld" id="doneText" readonly aria-label="申し込み内容"></textarea>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+        <button class="btn btn-line" type="button" id="copyBtn">内容をコピー</button>
+        <a class="btn btn-gold" id="mailBtn" href="#" hidden>メールで送る</a>
+        <a class="btn btn-navy" id="telBtn" href="#" hidden>電話する</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ===== データは koyo-ops の「レンタル掲載」から読み込みます =====
+const API = '/api/rental-public';
+const SILHOUETTE = '<svg viewBox="0 0 220 90" aria-hidden="true"><path fill="currentColor" d="M18 62c0-6 3-10 9-12l30-6 22-18c4-3 9-5 14-5h50c6 0 11 2 15 6l18 17 20 4c6 1 10 6 10 12v8c0 3-2 5-5 5h-12a16 16 0 0 0-32 0H74a16 16 0 0 0-32 0H23c-3 0-5-2-5-5z"/><circle cx="58" cy="72" r="11" fill="currentColor"/><circle cx="172" cy="72" r="11" fill="currentColor"/></svg>';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const yen = (n) => Math.round(n).toLocaleString('ja-JP');
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const md = (s) => `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}`;
+
+let D = null; // 公開データ
+let C = {}; // 連絡先
+let CARS = [];
+let last = null;
+let current = null;
+
+// ---- 料金の計算 ----
+// 時間の短い順に並んだ料金のうち、利用時間に合う最初のものを使う。いちばん長い時間を超えたら、延長1日ごとに加算する
+function baseFor(car, hours) {
+  const t = car.tiers;
+  for (const x of t) if (hours <= x.hours + 1e-9) return x.price;
+  const lastTier = t[t.length - 1];
+  const extra = car.extraDay > 0 ? car.extraDay : lastTier.price;
+  return lastTier.price + Math.ceil((hours - lastTier.hours) / 24) * extra;
+}
+function quote(car, s, hours) {
+  const base = baseFor(car, hours);
+  let price = base;
+  const notes = [];
+  const day = ymd(s);
+  const season = (D.seasons || []).filter((x) => x.from <= day && day <= x.to).sort((a, b) => Math.abs(b.percent) - Math.abs(a.percent))[0];
+  if (season) {
+    price *= 1 + season.percent / 100;
+    notes.push(`${season.label}（${season.percent > 0 ? '+' : ''}${season.percent}％）`);
+  }
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const s0 = new Date(s); s0.setHours(0, 0, 0, 0);
+  const before = Math.round((s0 - t0) / 86400000);
+  const dis = (D.discounts || []).filter((d) => d.percent > 0 && before >= d.minDaysBefore && hours >= d.minHours).sort((a, b) => b.percent - a.percent)[0];
+  if (dis) {
+    price *= 1 - dis.percent / 100;
+    notes.push(`${dis.title}（-${dis.percent}％）`);
+  }
+  return { price: Math.round(price / 10) * 10, base, notes };
+}
+
+// ---- 表示 ----
+function closedView(msg) {
+  const tel = C.tel ? `<p style="margin:14px 0 0">お問い合わせ：<b>${esc(C.tel)}</b></p>` : '';
+  $('#top').innerHTML = `<section><div class="wrap" style="text-align:center;padding:90px 0"><h2>ただいま準備中です</h2><p class="lead" style="margin-inline:auto">${esc(msg || 'HayateXレンタカーのWebサイトは、公開の準備を進めています。もうしばらくお待ちください。')}</p>${tel}</div></section>`;
+  document.querySelector('.gnav')?.remove();
+  document.querySelector('.menu-btn')?.remove();
+}
+
+function render() {
+  // お知らせ
+  if ((D.news || []).length) {
+    $('#newsList').innerHTML = D.news.map((n) => `<li>${n.date ? `<time datetime="${esc(n.date)}">${esc(n.date.replaceAll('-', '.'))}</time>` : '<time></time>'}<span>${esc(n.text)}</span></li>`).join('');
+    $('#newsSec').hidden = false;
+  }
+
+  // 車種カード
+  $('#fleetGrid').innerHTML = CARS.map((c, i) => `
+    <article class="car">
+      <div class="car-img">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">` : SILHOUETTE}</div>
+      <div class="car-body">
+        <div class="car-cls">${esc(c.cls)}</div>
+        <h3>${esc(c.name)}</h3>
+        <div class="car-spec"><span>定員 <b>${c.seats}名</b></span><span>荷物の目安 <b>${c.bags}個</b></span></div>
+        ${c.note ? `<p style="margin:0;font-size:13px;color:var(--mute)">${esc(c.note)}</p>` : ''}
+        <table class="ptable"><tbody>
+          ${c.tiers.map((t) => `<tr><th>${t.hours}時間まで</th><td>${yen(t.price)}<small>円</small></td></tr>`).join('')}
+          ${c.extraDay > 0 ? `<tr><th>延長1日</th><td>${yen(c.extraDay)}<small>円</small></td></tr>` : ''}
+        </tbody></table>
+        <button class="btn btn-line" type="button" data-pick="${i}">この車種で料金を見る</button>
+      </div>
+    </article>`).join('');
+
+  const seasonText = (D.seasons || []).map((x) => `${esc(x.label)}（${md(x.from)}〜${md(x.to)}）は基本料金が${x.percent > 0 ? '+' : ''}${x.percent}％`).join('、');
+  $('#fleetNote').innerHTML = `※ ${seasonText ? `繁忙期：${seasonText}になります。` : ''}車種は同じクラスの中でのご案内になります（車種指定プランを除く）。`;
+
+  // プラン
+  const plans = (D.discounts || []).filter((d) => d.show !== false);
+  if (plans.length) {
+    $('#plansGrid').innerHTML = plans.map((d) => `<div class="plan">${d.tag ? `<span class="tag">${esc(d.tag)}</span>` : ''}<h3>${esc(d.title)}</h3><b class="big">${esc(d.big || (d.percent > 0 ? `${d.percent}% OFF` : ''))}</b><p>${esc(d.desc)}</p></div>`).join('');
+    $('#plans').hidden = false;
+  }
+
+  // キャンセル料
+  $('#cancelBox').innerHTML = (D.cancel || []).length
+    ? `<table><tr><th>キャンセルの時期</th><th>キャンセル料</th></tr>${D.cancel.map((x) => `<tr><td>${esc(x.label)}</td><td>${x.percent > 0 ? `基本料金の${x.percent}%` : '無料'}</td></tr>`).join('')}</table>`
+    : '<p style="margin:8px 0 0">お問い合わせください。</p>';
+
+  // 車両タイプ（クラス）
+  const classes = [...new Set(CARS.map((c) => c.cls || 'その他'))];
+  $('#types').innerHTML = '<label><input type="radio" name="type" value="all" checked><span>すべて</span></label>' + classes.map((k) => `<label><input type="radio" name="type" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+
+  // 時刻の選択肢
+  const b = D.booking;
+  const toMin = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+  const times = [];
+  for (let m = toMin(b.openFrom); m <= toMin(b.openTo); m += b.stepMin) times.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
+  for (const id of ['#st', '#et']) $(id).innerHTML = times.map((t) => `<option>${t}</option>`).join('');
+  const defStart = times.includes(b.defaultStart) ? b.defaultStart : times[0];
+  $('#st').value = defStart; $('#et').value = defStart;
+  const t0 = new Date(); t0.setDate(t0.getDate() + 1);
+  const t1 = new Date(t0); t1.setDate(t1.getDate() + 1);
+  $('#sd').value = ymd(t0); $('#ed').value = ymd(t1); $('#sd').min = ymd(new Date()); $('#ed').min = ymd(new Date());
+}
+
+function search() {
+  const err = $('#searchErr');
+  const s = new Date(`${$('#sd').value}T${$('#st').value}`);
+  const e = new Date(`${$('#ed').value}T${$('#et').value}`);
+  if (!$('#sd').value || !$('#ed').value || Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) { err.textContent = '出発と返却の日付を選んでください。'; err.hidden = false; return; }
+  if (e <= s) { err.textContent = '返却は出発より後の日時にしてください。'; err.hidden = false; return; }
+  const lead = Number(D.booking.leadHours) || 0;
+  if (s < new Date(Date.now() + lead * 3600000)) { err.textContent = lead ? `出発は、今から${lead}時間後以降の日時にしてください。` : '出発は今より後の日時にしてください。'; err.hidden = false; return; }
+  err.hidden = true;
+  const hours = (e - s) / 3600000;
+  const type = document.querySelector('input[name="type"]:checked').value;
+  const shop = document.querySelector('input[name="shop"]:checked').value;
+  const list = CARS.filter((c) => type === 'all' || (c.cls || 'その他') === type);
+  const days = Math.floor(hours / 24), rest = Math.round(hours % 24);
+  const span = days ? `${days}日${rest ? `と${rest}時間` : ''}` : `${Math.round(hours * 10) / 10}時間`;
+  last = { s, e, hours, shop, span };
+  $('#resTitle').textContent = `${list.length}件の車種が見つかりました`;
+  $('#resSpan').textContent = `${fmt(s)} 〜 ${fmt(e)}（${span}）・${shop === '空港' ? '空港で受け取り' : '店舗で受け取り'}`;
+  $('#resList').innerHTML = list.map((c) => {
+    const q = quote(c, s, hours);
+    return `
+    <div class="res">
+      ${c.img ? `<img src="${esc(c.img)}" alt="">` : `<div style="width:100%;max-width:180px;color:#9fb0c6">${SILHOUETTE}</div>`}
+      <div><h3>${esc(c.cls)}</h3><p>${esc(c.name)}・定員${c.seats}名</p>${q.notes.length ? `<p style="font-size:12px;color:var(--mute)">${esc(q.notes.join(' ／ '))}を反映</p>` : ''}</div>
+      <div class="res-price"><span><small>税込の目安</small><b>${yen(q.price)}</b> 円</span><button class="btn btn-gold" type="button" data-reserve="${CARS.indexOf(c)}">予約を申し込む</button></div>
+    </div>`;
+  }).join('');
+  $('#results').classList.add('show');
+}
+
+// ---- 予約の申し込み（内容をまとめて、コピー・メール・電話で送る形） ----
+function openReserve(car) {
+  current = car;
+  $('#reserveForm').hidden = false; $('#done').classList.remove('show'); $('#formErr').hidden = true;
+  if (car && last) {
+    const q = quote(car, last.s, last.hours);
+    $('#dlgSum').innerHTML = `<span>${esc(car.cls)}（${esc(car.name)}）</span><span>${fmt(last.s)} 〜 ${fmt(last.e)}（${last.span}）・${last.shop === '空港' ? '空港で受け取り' : '店舗で受け取り'}</span><span>税込の目安 <b>${yen(q.price)}</b> 円</span>`;
+    $('#dlgTitle').textContent = '予約を申し込む';
+  } else {
+    $('#dlgSum').innerHTML = '<span>法人プランのご相談</span>';
+    $('#dlgTitle').textContent = 'お問い合わせ';
+  }
+  $('#dlg').showModal();
+}
+
+function wire() {
+  $('#searchForm').addEventListener('submit', (ev) => { ev.preventDefault(); search(); $('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  $('#sd').addEventListener('change', () => { if ($('#ed').value < $('#sd').value) $('#ed').value = $('#sd').value; });
+  document.addEventListener('click', (ev) => {
+    const pick = ev.target.closest('[data-pick]');
+    if (pick) {
+      const car = CARS[Number(pick.dataset.pick)];
+      const r = [...document.querySelectorAll('input[name="type"]')].find((x) => x.value === (car.cls || 'その他'));
+      if (r) r.checked = true;
+      search();
+      $('.search').scrollIntoView({ behavior: 'smooth' });
+    }
+    const rs = ev.target.closest('[data-reserve]');
+    if (rs) openReserve(CARS[Number(rs.dataset.reserve)]);
+    if (ev.target.closest('[data-open-contact]')) { ev.preventDefault(); openReserve(null); }
+    if (ev.target.closest('[data-close]')) $('#dlg').close();
+  });
+
+  $('#reserveForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = new FormData(ev.target);
+    if (!f.get('name').trim() || !f.get('tel').trim()) { $('#formErr').textContent = 'お名前と電話番号を入力してください。'; $('#formErr').hidden = false; return; }
+    const q = current && last ? quote(current, last.s, last.hours) : null;
+    const lines = [
+      current ? '【HayateXレンタカー 予約の申し込み】' : '【HayateXレンタカー 法人プランの相談】',
+      q ? `車種：${current.cls}（${current.name}）` : '',
+      q ? `日時：${fmt(last.s)} 〜 ${fmt(last.e)}（${last.span}）` : '',
+      q ? `受け取り：${last.shop === '空港' ? '阿蘇くまもと空港' : '店舗'}` : '',
+      q ? `料金の目安：${yen(q.price)}円（税込）${q.notes.length ? `［${q.notes.join('、')}を反映］` : ''}` : '',
+      `お名前：${f.get('name')}`, `電話番号：${f.get('tel')}`, f.get('mail') ? `メール：${f.get('mail')}` : '',
+      `人数：${f.get('people')}`, f.get('flight') ? `到着便：${f.get('flight')}` : '', f.get('memo') ? `ご要望：${f.get('memo')}` : '',
+    ].filter(Boolean).join('\n');
+    $('#doneText').value = lines;
+    const mailBtn = $('#mailBtn'), telBtn = $('#telBtn');
+    mailBtn.hidden = !C.mail; telBtn.hidden = !C.tel;
+    if (C.mail) mailBtn.href = `mailto:${C.mail}?subject=${encodeURIComponent(current ? 'レンタカー予約の申し込み' : '法人プランの相談')}&body=${encodeURIComponent(lines)}`;
+    if (C.tel) telBtn.href = `tel:${C.tel.replace(/[^\d+]/g, '')}`;
+    $('#doneMsg').textContent = C.mail || C.tel ? '「メールで送る」か「電話する」で、当社にお知らせください。折り返し、予約確定のご連絡をします。' : 'ご予約の受付窓口は準備中です。受付開始までは、この内容をコピーしてお控えください。';
+    ev.target.hidden = true; $('#done').classList.add('show');
+  });
+  $('#copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#doneText').value); $('#copyBtn').textContent = 'コピーしました'; } catch { $('#doneText').select(); }
+  });
+}
+
+function applyContact() {
+  for (const el of document.querySelectorAll('[data-contact]')) {
+    const v = C[el.dataset.contact];
+    if (v) el.textContent = el.dataset.contact === 'tel' && el.tagName === 'B' ? `TEL ${v}` : v;
+    else if (el.dataset.contact === 'tel' || el.dataset.contact === 'hours') { /* 入っていなければ「準備中」のまま */ }
+  }
+  if (C.tel) $('#hdTel').href = `tel:${C.tel.replace(/[^\d+]/g, '')}`;
+}
+
+// スマホのメニュー
+$('#menuBtn').addEventListener('click', () => {
+  const open = $('#gnav').classList.toggle('open');
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+});
+for (const a of document.querySelectorAll('#gnav a')) a.addEventListener('click', () => { $('#gnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); });
+
+// 起動
+fetch(API, { cache: 'no-store' })
+  .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+  .then((data) => {
+    D = data; C = data.contact || {};
+    applyContact();
+    if (!data.open || !(data.cars || []).length) { closedView(); return; }
+    CARS = data.cars;
+    render();
+    wire();
+  })
+  .catch(() => closedView('ページを読み込めませんでした。時間をおいて、もう一度お試しください。'));
+</script>
+
+</body>
+</html>
