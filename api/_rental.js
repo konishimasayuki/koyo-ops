@@ -60,6 +60,7 @@ export const DEFAULT_SETTINGS = {
     },
   ],
   seasons: [],
+  translations: {},
   cancel: [
     { id: 'c1', label: 'ご出発の7日前まで', percent: 0 },
     { id: 'c2', label: '6日前〜2日前', percent: 20 },
@@ -122,6 +123,21 @@ export function cleanSettings(input, base = DEFAULT_SETTINGS) {
       .map((c) => ({ id: text(c.id, 40) || newId(), label: text(c.label, 40), percent: num(c.percent, 0, 0, 100) }))
       .filter((c) => c.label);
   }
+  // 多言語：日本語の文 → { en, zh, ko }
+  if (input.translations && typeof input.translations === 'object' && !Array.isArray(input.translations)) {
+    const out = {};
+    for (const [ja, v] of Object.entries(input.translations).slice(0, 400)) {
+      const key = text(ja, 300);
+      if (!key || !v || typeof v !== 'object') continue;
+      const row = {};
+      for (const l of ['en', 'zh', 'ko']) {
+        const t = text(v[l], 300);
+        if (t) row[l] = t;
+      }
+      if (Object.keys(row).length) out[key] = row;
+    }
+    s.translations = out;
+  }
   return s;
 }
 
@@ -181,6 +197,7 @@ export function publicSettings(s) {
     discounts: s.discounts,
     seasons: s.seasons,
     cancel: s.cancel,
+    translations: s.translations || {},
   };
 }
 

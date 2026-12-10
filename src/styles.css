@@ -3582,3 +3582,14 @@ input[type="date"]::-webkit-date-and-time-value {
     grid-template-columns: 1fr;
   }
 }
+
+.rt-tr {
+  padding: 12px 0;
+  border-top: 1px solid var(--line, #e3e8ef);
+}
+.rt-tr-ja {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

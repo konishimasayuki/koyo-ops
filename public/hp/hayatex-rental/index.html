@@ -60,6 +60,9 @@ section { padding: 72px 0; }
 .hd-tel { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; text-decoration: none; color: var(--navy); }
 .hd-tel b { font-family: var(--num); font-size: 24px; letter-spacing: .02em; }
 .hd-tel small { font-size: 11px; color: var(--mute); }
+.lang { appearance: none; -webkit-appearance: none; height: 40px; min-width: 0; max-width: 150px; padding: 0 30px 0 34px; border: 1px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2314335e' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") no-repeat 10px center; color: var(--navy); font: 700 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.lang:focus-visible { outline: 3px solid rgba(20,51,94,.3); }
+.hd-tel + .lang { margin-left: 4px; }
 .menu-btn { display: none; margin-left: auto; width: 48px; height: 48px; border: 1px solid var(--line); background: #fff; border-radius: 6px; }
 .menu-btn span { display: block; width: 20px; height: 2px; background: var(--navy); margin: 4px auto; }
 
@@ -227,6 +230,8 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
 /* ---------- mobile ---------- */
 @media (max-width: 980px) {
   .gnav, .hd-tel { display: none; }
+  .lang { margin-left: auto; }
+  .menu-btn { margin-left: 0; }
   .menu-btn { display: block; }
   .gnav.open { display: grid; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px 16px; gap: 2px; }
   .gnav.open a { padding: 14px 8px; border-bottom: 1px solid var(--sky); }
@@ -270,6 +275,7 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
       <a href="#business">法人のお客様</a>
     </nav>
     <a class="hd-tel" id="hdTel" href="#shop"><b data-contact="tel">TEL 準備中</b><small data-contact="hours">受付時間 準備中</small></a>
+    <select class="lang" id="lang" aria-label="Language / 言語"></select>
     <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav" id="menuBtn"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -398,7 +404,7 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
         <details><summary>お支払い方法・キャンセル</summary><div class="dbody">お支払いは、ご出発時にクレジットカードまたは現金でお願いします。キャンセル料は次のとおりです。<div id="cancelBox"></div></div></details>
         <details><summary>空港での受け渡し</summary><div class="dbody">阿蘇くまもと空港でのお渡し・ご返却に対応します。ご予約のときに便名と到着・出発の時刻をお知らせください。到着便が遅れたときも、便名がわかればお待ちします。</div></details>
         <details><summary>付帯サービス</summary><div class="dbody"><ul><li>チャイルドシート・ジュニアシート（要予約）</li><li>ETCカードの貸出</li><li>ゴルフバッグの積載のご相談</li></ul>料金はご予約時にご案内します。</div></details>
-        <details><summary>訪日外国人のお客様へ</summary><div class="dbody">日本で運転するには、ジュネーブ条約に基づく国際運転免許証、または日本語翻訳文付きの母国の運転免許証（対象国のみ）とパスポートが必要です。英語でのご案内ページは準備中です。</div></details>
+        <details><summary>訪日外国人のお客様へ</summary><div class="dbody">日本で運転するには、ジュネーブ条約に基づく国際運転免許証、または日本語翻訳文付きの母国の運転免許証（対象国のみ）とパスポートが必要です。</div></details>
         <details><summary>禁止事項</summary><div class="dbody"><ul><li>車内での喫煙</li><li>ご契約者以外の方の運転（追加運転者のお届けが必要です）</li><li>営業目的での人や物の運送</li></ul></div></details>
       </div>
     </div>
@@ -474,6 +480,7 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
       <p style="margin:0;font-weight:700">申し込み内容をまとめました。</p>
       <p style="margin:0;font-size:14px;color:var(--mute)" id="doneMsg"></p>
       <textarea class="fld" id="doneText" readonly aria-label="申し込み内容"></textarea>
+      <p style="margin:0;font-size:12px;color:var(--mute)" id="sentNote"></p>
       <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
         <button class="btn btn-line" type="button" id="copyBtn">内容をコピー</button>
         <a class="btn btn-gold" id="mailBtn" href="#" hidden>メールで送る</a>
@@ -483,23 +490,96 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
   </div>
 </dialog>
 
+<script src="/hp/hayatex-rental/i18n.js"></script>
 <script>
 // ===== データは koyo-ops の「レンタル掲載」から読み込みます =====
 const API = '/api/rental-public';
 const SILHOUETTE = '<svg viewBox="0 0 220 90" aria-hidden="true"><path fill="currentColor" d="M18 62c0-6 3-10 9-12l30-6 22-18c4-3 9-5 14-5h50c6 0 11 2 15 6l18 17 20 4c6 1 10 6 10 12v8c0 3-2 5-5 5h-12a16 16 0 0 0-32 0H74a16 16 0 0 0-32 0H23c-3 0-5-2-5-5z"/><circle cx="58" cy="72" r="11" fill="currentColor"/><circle cx="172" cy="72" r="11" fill="currentColor"/></svg>';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const yen = (n) => Math.round(n).toLocaleString('ja-JP');
+const num = (n) => Math.round(n).toLocaleString('en-US');
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const md = (s) => `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}`;
+const JP = /[぀-ヿ一-鿿]/;
 
 let D = null; // 公開データ
 let C = {}; // 連絡先
 let CARS = [];
 let last = null;
 let current = null;
+let closedKey = null;
+
+// ---- 言語 ----
+const I = window.HX_I18N || {};
+const LANG_LABEL = { ja: '日本語', en: 'English', zh: I.zh?.label || '中文', ko: I.ko?.label || '한국어' };
+const LANG_HTML = { ja: 'ja', en: 'en', zh: 'zh-Hant', ko: 'ko' };
+const JA_F = {
+  unit: '円',
+  tier: (h) => `${h}時間まで`,
+  seats: (n) => `定員 <b>${n}名</b>`,
+  bags: (n) => `荷物の目安 <b>${n}個</b>`,
+  seatsShort: (n) => `定員${n}名`,
+  found: (n) => `${n}件の車種が見つかりました`,
+  span: (d, h, hrs) => (d ? `${d}日${h ? `と${h}時間` : ''}` : `${hrs}時間`),
+  include: (x) => `${x}を反映`,
+  season: (label, f, t, p) => `${label}（${f}〜${t}）は基本料金が${p > 0 ? '+' : ''}${p}％`,
+  seasonLead: '繁忙期：',
+  seasonEnd: 'になります。',
+  note: '車種は同じクラスの中でのご案内になります（車種指定プランを除く）。',
+  cancelRate: (p) => `基本料金の${p}%`,
+  errDate: '出発と返却の日付を選んでください。',
+  errOrder: '返却は出発より後の日時にしてください。',
+  errLead: (h) => (h ? `出発は、今から${h}時間後以降の日時にしてください。` : '出発は今より後の日時にしてください。'),
+  errField: 'お名前と電話番号を入力してください。',
+  sent: '',
+  doneContact: '「メールで送る」か「電話する」で、当社にお知らせください。折り返し、予約確定のご連絡をします。',
+  doneNone: 'ご予約の受付窓口は準備中です。受付開始までは、この内容をコピーしてお控えください。',
+  tel: 'TEL',
+};
+const SEP = { ja: '、', en: '; ', zh: '；', ko: ', ' };
+let lang = 'ja';
+const F = (k, ...a) => {
+  const f = lang === 'ja' ? JA_F[k] : (I[lang]?.f?.[k] ?? JA_F[k]);
+  return typeof f === 'function' ? f(...a) : f;
+};
+// 日本語の文字列 → いまの言語（管理画面で入れた翻訳 → 標準の辞書 → 原文の順）
+const T = (s) => {
+  if (lang === 'ja' || !s) return s;
+  return D?.translations?.[s]?.[lang] || I[lang]?.s?.[s] || s;
+};
+
+// 画面にある固定の文字を、いまの言語に置き換える
+function applyStatic() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const p = n.parentElement;
+    if (!p || p.closest('script,style,textarea')) continue;
+    const ja = n.__ja ?? n.nodeValue;
+    if (n.__ja === undefined && !JP.test(ja)) continue;
+    const key = ja.trim();
+    if (!key) continue;
+    const lead = ja.slice(0, ja.indexOf(key));
+    const tail = ja.slice(ja.indexOf(key) + key.length);
+    n.__ja = ja;
+    n.nodeValue = lead + T(key) + tail;
+  }
+  for (const el of document.querySelectorAll('[aria-label],[alt],[placeholder]')) {
+    for (const a of ['aria-label', 'alt', 'placeholder']) {
+      if (!el.hasAttribute(a)) continue;
+      const k = `ja${a.replace('-', '')}`;
+      if (el.dataset[k] === undefined) {
+        if (!JP.test(el.getAttribute(a))) continue;
+        el.dataset[k] = el.getAttribute(a);
+      }
+      el.setAttribute(a, T(el.dataset[k]));
+    }
+  }
+  document.title = T('HayateXレンタカー｜阿蘇くまもと空港・菊池エリアのハイクラスレンタカー');
+}
 
 // ---- 料金の計算 ----
 // 時間の短い順に並んだ料金のうち、利用時間に合う最初のものを使う。いちばん長い時間を超えたら、延長1日ごとに加算する
@@ -518,7 +598,7 @@ function quote(car, s, hours) {
   const season = (D.seasons || []).filter((x) => x.from <= day && day <= x.to).sort((a, b) => Math.abs(b.percent) - Math.abs(a.percent))[0];
   if (season) {
     price *= 1 + season.percent / 100;
-    notes.push(`${season.label}（${season.percent > 0 ? '+' : ''}${season.percent}％）`);
+    notes.push({ ja: `${season.label}（${season.percent > 0 ? '+' : ''}${season.percent}％）`, x: `${T(season.label)} (${season.percent > 0 ? '+' : ''}${season.percent}%)` });
   }
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const s0 = new Date(s); s0.setHours(0, 0, 0, 0);
@@ -526,63 +606,68 @@ function quote(car, s, hours) {
   const dis = (D.discounts || []).filter((d) => d.percent > 0 && before >= d.minDaysBefore && hours >= d.minHours).sort((a, b) => b.percent - a.percent)[0];
   if (dis) {
     price *= 1 - dis.percent / 100;
-    notes.push(`${dis.title}（-${dis.percent}％）`);
+    notes.push({ ja: `${dis.title}（-${dis.percent}％）`, x: `${T(dis.title)} (-${dis.percent}%)` });
   }
   return { price: Math.round(price / 10) * 10, base, notes };
 }
 
 // ---- 表示 ----
-function closedView(msg) {
-  const tel = C.tel ? `<p style="margin:14px 0 0">お問い合わせ：<b>${esc(C.tel)}</b></p>` : '';
-  $('#top').innerHTML = `<section><div class="wrap" style="text-align:center;padding:90px 0"><h2>ただいま準備中です</h2><p class="lead" style="margin-inline:auto">${esc(msg || 'HayateXレンタカーのWebサイトは、公開の準備を進めています。もうしばらくお待ちください。')}</p>${tel}</div></section>`;
+function closedView(key) {
+  closedKey = key || 'HayateXレンタカーのWebサイトは、公開の準備を進めています。もうしばらくお待ちください。';
+  const tel = C.tel ? `<p style="margin:14px 0 0"><span>お問い合わせ：</span><b>${esc(C.tel)}</b></p>` : '';
+  $('#top').innerHTML = `<section><div class="wrap" style="text-align:center;padding:90px 0"><h2>ただいま準備中です</h2><p class="lead" style="margin-inline:auto">${esc(closedKey)}</p>${tel}</div></section>`;
   document.querySelector('.gnav')?.remove();
   document.querySelector('.menu-btn')?.remove();
 }
 
-function render() {
+function renderLists() {
   // お知らせ
   if ((D.news || []).length) {
-    $('#newsList').innerHTML = D.news.map((n) => `<li>${n.date ? `<time datetime="${esc(n.date)}">${esc(n.date.replaceAll('-', '.'))}</time>` : '<time></time>'}<span>${esc(n.text)}</span></li>`).join('');
+    $('#newsList').innerHTML = D.news.map((n) => `<li>${n.date ? `<time datetime="${esc(n.date)}">${esc(n.date.replaceAll('-', '.'))}</time>` : '<time></time>'}<span>${esc(T(n.text))}</span></li>`).join('');
     $('#newsSec').hidden = false;
   }
 
   // 車種カード
   $('#fleetGrid').innerHTML = CARS.map((c, i) => `
     <article class="car">
-      <div class="car-img">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">` : SILHOUETTE}</div>
+      <div class="car-img">${c.img ? `<img src="${esc(c.img)}" alt="${esc(T(c.name))}" loading="lazy">` : SILHOUETTE}</div>
       <div class="car-body">
-        <div class="car-cls">${esc(c.cls)}</div>
-        <h3>${esc(c.name)}</h3>
-        <div class="car-spec"><span>定員 <b>${c.seats}名</b></span><span>荷物の目安 <b>${c.bags}個</b></span></div>
-        ${c.note ? `<p style="margin:0;font-size:13px;color:var(--mute)">${esc(c.note)}</p>` : ''}
+        <div class="car-cls">${esc(T(c.cls))}</div>
+        <h3>${esc(T(c.name))}</h3>
+        <div class="car-spec"><span>${F('seats', c.seats)}</span><span>${F('bags', c.bags)}</span></div>
+        ${c.note ? `<p style="margin:0;font-size:13px;color:var(--mute)">${esc(T(c.note))}</p>` : ''}
         <table class="ptable"><tbody>
-          ${c.tiers.map((t) => `<tr><th>${t.hours}時間まで</th><td>${yen(t.price)}<small>円</small></td></tr>`).join('')}
-          ${c.extraDay > 0 ? `<tr><th>延長1日</th><td>${yen(c.extraDay)}<small>円</small></td></tr>` : ''}
+          ${c.tiers.map((t) => `<tr><th>${esc(F('tier', t.hours))}</th><td>${num(t.price)}<small>${esc(F('unit'))}</small></td></tr>`).join('')}
+          ${c.extraDay > 0 ? `<tr><th>${esc(T('延長1日'))}</th><td>${num(c.extraDay)}<small>${esc(F('unit'))}</small></td></tr>` : ''}
         </tbody></table>
-        <button class="btn btn-line" type="button" data-pick="${i}">この車種で料金を見る</button>
+        <button class="btn btn-line" type="button" data-pick="${i}">${esc(T('この車種で料金を見る'))}</button>
       </div>
     </article>`).join('');
 
-  const seasonText = (D.seasons || []).map((x) => `${esc(x.label)}（${md(x.from)}〜${md(x.to)}）は基本料金が${x.percent > 0 ? '+' : ''}${x.percent}％`).join('、');
-  $('#fleetNote').innerHTML = `※ ${seasonText ? `繁忙期：${seasonText}になります。` : ''}車種は同じクラスの中でのご案内になります（車種指定プランを除く）。`;
+  const seasonText = (D.seasons || []).map((x) => (lang === 'ja' ? F('season', esc(x.label), md(x.from), md(x.to), x.percent) : F('season', esc(T(x.label)), md(x.from), md(x.to), x.percent))).join(SEP[lang] || ', ');
+  $('#fleetNote').innerHTML = `※ ${seasonText ? `${F('seasonLead')}${seasonText}${F('seasonEnd')}` : ''}${esc(F('note'))}`;
 
   // プラン
   const plans = (D.discounts || []).filter((d) => d.show !== false);
   if (plans.length) {
-    $('#plansGrid').innerHTML = plans.map((d) => `<div class="plan">${d.tag ? `<span class="tag">${esc(d.tag)}</span>` : ''}<h3>${esc(d.title)}</h3><b class="big">${esc(d.big || (d.percent > 0 ? `${d.percent}% OFF` : ''))}</b><p>${esc(d.desc)}</p></div>`).join('');
+    $('#plansGrid').innerHTML = plans.map((d) => `<div class="plan">${d.tag ? `<span class="tag">${esc(T(d.tag))}</span>` : ''}<h3>${esc(T(d.title))}</h3><b class="big">${esc(T(d.big) || (d.percent > 0 ? `${d.percent}% OFF` : ''))}</b><p>${esc(T(d.desc))}</p></div>`).join('');
     $('#plans').hidden = false;
   }
 
   // キャンセル料
   $('#cancelBox').innerHTML = (D.cancel || []).length
-    ? `<table><tr><th>キャンセルの時期</th><th>キャンセル料</th></tr>${D.cancel.map((x) => `<tr><td>${esc(x.label)}</td><td>${x.percent > 0 ? `基本料金の${x.percent}%` : '無料'}</td></tr>`).join('')}</table>`
-    : '<p style="margin:8px 0 0">お問い合わせください。</p>';
+    ? `<table><tr><th>${esc(T('キャンセルの時期'))}</th><th>${esc(T('キャンセル料'))}</th></tr>${D.cancel.map((x) => `<tr><td>${esc(T(x.label))}</td><td>${x.percent > 0 ? esc(F('cancelRate', x.percent)) : esc(T('無料'))}</td></tr>`).join('')}</table>`
+    : `<p style="margin:8px 0 0">${esc(T('お問い合わせください。'))}</p>`;
 
-  // 車両タイプ（クラス）
+  // 車両タイプ（クラス）。選んでいるものは残す
+  const prev = document.querySelector('input[name="type"]:checked')?.value || 'all';
   const classes = [...new Set(CARS.map((c) => c.cls || 'その他'))];
-  $('#types').innerHTML = '<label><input type="radio" name="type" value="all" checked><span>すべて</span></label>' + classes.map((k) => `<label><input type="radio" name="type" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('');
+  $('#types').innerHTML = `<label><input type="radio" name="type" value="all"><span>${esc(T('すべて'))}</span></label>` + classes.map((k) => `<label><input type="radio" name="type" value="${esc(k)}"><span>${esc(T(k))}</span></label>`).join('');
+  const again = [...document.querySelectorAll('input[name="type"]')].find((x) => x.value === prev) || document.querySelector('input[name="type"]');
+  again.checked = true;
+}
 
-  // 時刻の選択肢
+function initForm() {
   const b = D.booking;
   const toMin = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
   const times = [];
@@ -599,27 +684,26 @@ function search() {
   const err = $('#searchErr');
   const s = new Date(`${$('#sd').value}T${$('#st').value}`);
   const e = new Date(`${$('#ed').value}T${$('#et').value}`);
-  if (!$('#sd').value || !$('#ed').value || Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) { err.textContent = '出発と返却の日付を選んでください。'; err.hidden = false; return; }
-  if (e <= s) { err.textContent = '返却は出発より後の日時にしてください。'; err.hidden = false; return; }
+  if (!$('#sd').value || !$('#ed').value || Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) { err.textContent = F('errDate'); err.hidden = false; return; }
+  if (e <= s) { err.textContent = F('errOrder'); err.hidden = false; return; }
   const lead = Number(D.booking.leadHours) || 0;
-  if (s < new Date(Date.now() + lead * 3600000)) { err.textContent = lead ? `出発は、今から${lead}時間後以降の日時にしてください。` : '出発は今より後の日時にしてください。'; err.hidden = false; return; }
+  if (s < new Date(Date.now() + lead * 3600000)) { err.textContent = F('errLead', lead); err.hidden = false; return; }
   err.hidden = true;
   const hours = (e - s) / 3600000;
   const type = document.querySelector('input[name="type"]:checked').value;
   const shop = document.querySelector('input[name="shop"]:checked').value;
   const list = CARS.filter((c) => type === 'all' || (c.cls || 'その他') === type);
-  const days = Math.floor(hours / 24), rest = Math.round(hours % 24);
-  const span = days ? `${days}日${rest ? `と${rest}時間` : ''}` : `${Math.round(hours * 10) / 10}時間`;
-  last = { s, e, hours, shop, span };
-  $('#resTitle').textContent = `${list.length}件の車種が見つかりました`;
-  $('#resSpan').textContent = `${fmt(s)} 〜 ${fmt(e)}（${span}）・${shop === '空港' ? '空港で受け取り' : '店舗で受け取り'}`;
+  const days = Math.floor(hours / 24), rest = Math.round(hours % 24), hr1 = Math.round(hours * 10) / 10;
+  last = { s, e, hours, shop, spanJa: JA_F.span(days, rest, hr1), span: F('span', days, rest, hr1) };
+  $('#resTitle').textContent = F('found', list.length);
+  $('#resSpan').textContent = `${fmt(s)} 〜 ${fmt(e)}（${last.span}）・${T(shop === '空港' ? '空港で受け取り' : '店舗で受け取り')}`;
   $('#resList').innerHTML = list.map((c) => {
     const q = quote(c, s, hours);
     return `
     <div class="res">
       ${c.img ? `<img src="${esc(c.img)}" alt="">` : `<div style="width:100%;max-width:180px;color:#9fb0c6">${SILHOUETTE}</div>`}
-      <div><h3>${esc(c.cls)}</h3><p>${esc(c.name)}・定員${c.seats}名</p>${q.notes.length ? `<p style="font-size:12px;color:var(--mute)">${esc(q.notes.join(' ／ '))}を反映</p>` : ''}</div>
-      <div class="res-price"><span><small>税込の目安</small><b>${yen(q.price)}</b> 円</span><button class="btn btn-gold" type="button" data-reserve="${CARS.indexOf(c)}">予約を申し込む</button></div>
+      <div><h3>${esc(T(c.cls))}</h3><p>${esc(T(c.name))}・${esc(F('seatsShort', c.seats))}</p>${q.notes.length ? `<p style="font-size:12px;color:var(--mute)">${esc(F('include', q.notes.map((x) => x.x).join(' ／ ')))}</p>` : ''}</div>
+      <div class="res-price"><span><small>${esc(T('税込の目安'))}</small><b>${num(q.price)}</b> ${esc(F('unit'))}</span><button class="btn btn-gold" type="button" data-reserve="${CARS.indexOf(c)}">${esc(T('予約を申し込む'))}</button></div>
     </div>`;
   }).join('');
   $('#results').classList.add('show');
@@ -631,11 +715,11 @@ function openReserve(car) {
   $('#reserveForm').hidden = false; $('#done').classList.remove('show'); $('#formErr').hidden = true;
   if (car && last) {
     const q = quote(car, last.s, last.hours);
-    $('#dlgSum').innerHTML = `<span>${esc(car.cls)}（${esc(car.name)}）</span><span>${fmt(last.s)} 〜 ${fmt(last.e)}（${last.span}）・${last.shop === '空港' ? '空港で受け取り' : '店舗で受け取り'}</span><span>税込の目安 <b>${yen(q.price)}</b> 円</span>`;
-    $('#dlgTitle').textContent = '予約を申し込む';
+    $('#dlgSum').innerHTML = `<span>${esc(T(car.cls))}（${esc(T(car.name))}）</span><span>${fmt(last.s)} 〜 ${fmt(last.e)}（${esc(last.span)}）・${esc(T(last.shop === '空港' ? '空港で受け取り' : '店舗で受け取り'))}</span><span>${esc(T('税込の目安'))} <b>${num(q.price)}</b> ${esc(F('unit'))}</span>`;
+    $('#dlgTitle').textContent = T('予約を申し込む');
   } else {
-    $('#dlgSum').innerHTML = '<span>法人プランのご相談</span>';
-    $('#dlgTitle').textContent = 'お問い合わせ';
+    $('#dlgSum').innerHTML = `<span>${esc(T('法人プランのご相談'))}</span>`;
+    $('#dlgTitle').textContent = T('お問い合わせ');
   }
   $('#dlg').showModal();
 }
@@ -661,38 +745,74 @@ function wire() {
   $('#reserveForm').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const f = new FormData(ev.target);
-    if (!f.get('name').trim() || !f.get('tel').trim()) { $('#formErr').textContent = 'お名前と電話番号を入力してください。'; $('#formErr').hidden = false; return; }
+    if (!f.get('name').trim() || !f.get('tel').trim()) { $('#formErr').textContent = F('errField'); $('#formErr').hidden = false; return; }
     const q = current && last ? quote(current, last.s, last.hours) : null;
+    // 当社の担当者が読むので、本文は日本語でまとめる
     const lines = [
       current ? '【HayateXレンタカー 予約の申し込み】' : '【HayateXレンタカー 法人プランの相談】',
       q ? `車種：${current.cls}（${current.name}）` : '',
-      q ? `日時：${fmt(last.s)} 〜 ${fmt(last.e)}（${last.span}）` : '',
+      q ? `日時：${fmt(last.s)} 〜 ${fmt(last.e)}（${last.spanJa}）` : '',
       q ? `受け取り：${last.shop === '空港' ? '阿蘇くまもと空港' : '店舗'}` : '',
-      q ? `料金の目安：${yen(q.price)}円（税込）${q.notes.length ? `［${q.notes.join('、')}を反映］` : ''}` : '',
+      q ? `料金の目安：${num(q.price)}円（税込）${q.notes.length ? `［${q.notes.map((x) => x.ja).join('、')}を反映］` : ''}` : '',
       `お名前：${f.get('name')}`, `電話番号：${f.get('tel')}`, f.get('mail') ? `メール：${f.get('mail')}` : '',
       `人数：${f.get('people')}`, f.get('flight') ? `到着便：${f.get('flight')}` : '', f.get('memo') ? `ご要望：${f.get('memo')}` : '',
+      lang !== 'ja' ? `お客様の表示言語：${LANG_LABEL[lang]}` : '',
     ].filter(Boolean).join('\n');
     $('#doneText').value = lines;
     const mailBtn = $('#mailBtn'), telBtn = $('#telBtn');
     mailBtn.hidden = !C.mail; telBtn.hidden = !C.tel;
     if (C.mail) mailBtn.href = `mailto:${C.mail}?subject=${encodeURIComponent(current ? 'レンタカー予約の申し込み' : '法人プランの相談')}&body=${encodeURIComponent(lines)}`;
     if (C.tel) telBtn.href = `tel:${C.tel.replace(/[^\d+]/g, '')}`;
-    $('#doneMsg').textContent = C.mail || C.tel ? '「メールで送る」か「電話する」で、当社にお知らせください。折り返し、予約確定のご連絡をします。' : 'ご予約の受付窓口は準備中です。受付開始までは、この内容をコピーしてお控えください。';
+    $('#doneMsg').textContent = C.mail || C.tel ? F('doneContact') : F('doneNone');
+    $('#sentNote').textContent = F('sent');
     ev.target.hidden = true; $('#done').classList.add('show');
   });
   $('#copyBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#doneText').value); $('#copyBtn').textContent = 'コピーしました'; } catch { $('#doneText').select(); }
+    try { await navigator.clipboard.writeText($('#doneText').value); $('#copyBtn').textContent = T('コピーしました'); } catch { $('#doneText').select(); }
   });
 }
 
 function applyContact() {
   for (const el of document.querySelectorAll('[data-contact]')) {
     const v = C[el.dataset.contact];
-    if (v) el.textContent = el.dataset.contact === 'tel' && el.tagName === 'B' ? `TEL ${v}` : v;
-    else if (el.dataset.contact === 'tel' || el.dataset.contact === 'hours') { /* 入っていなければ「準備中」のまま */ }
+    if (!v) continue;
+    const t = el.dataset.contact === 'tel' ? v : T(v);
+    el.textContent = el.dataset.contact === 'tel' && el.tagName === 'B' ? `TEL ${t}` : t;
+    el.childNodes.forEach((n) => { n.__ja = undefined; });
   }
   if (C.tel) $('#hdTel').href = `tel:${C.tel.replace(/[^\d+]/g, '')}`;
 }
+
+// ---- 言語の切り替え ----
+function detectLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && LANG_LABEL[q]) return q;
+    const saved = localStorage.getItem('hx-lang');
+    if (saved && LANG_LABEL[saved]) return saved;
+  } catch { /* 保存できない環境では既定のまま */ }
+  const n = (navigator.language || 'ja').toLowerCase();
+  if (n.startsWith('ja')) return 'ja';
+  if (n.startsWith('zh')) return 'zh';
+  if (n.startsWith('ko')) return 'ko';
+  if (n.startsWith('en')) return 'en';
+  return 'ja';
+}
+function setLang(l, save = true) {
+  lang = LANG_LABEL[l] ? l : 'ja';
+  if (save) { try { localStorage.setItem('hx-lang', lang); } catch { /* 保存できなくても動く */ } }
+  document.documentElement.lang = LANG_HTML[lang];
+  $('#lang').value = lang;
+  if (D?.open && CARS.length && $('#newsList')) {
+    renderLists();
+    if ($('#results').classList.contains('show')) search();
+  }
+  applyContact();
+  applyStatic();
+  if (D && !D.open) { /* 準備中の画面も、いまの言語で出す */ }
+}
+$('#lang').innerHTML = Object.keys(LANG_LABEL).map((k) => `<option value="${k}">${LANG_LABEL[k]}</option>`).join('');
+$('#lang').addEventListener('change', (e) => setLang(e.target.value));
 
 // スマホのメニュー
 $('#menuBtn').addEventListener('click', () => {
@@ -706,14 +826,16 @@ fetch(API, { cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
   .then((data) => {
     D = data; C = data.contact || {};
-    applyContact();
-    if (!data.open || !(data.cars || []).length) { closedView(); return; }
+    if (!data.open || !(data.cars || []).length) { closedView(); setLang(detectLang(), false); return; }
     CARS = data.cars;
-    render();
+    initForm();
+    renderLists();
     wire();
+    setLang(detectLang(), false);
   })
-  .catch(() => closedView('ページを読み込めませんでした。時間をおいて、もう一度お試しください。'));
+    .catch((e) => { console.error(e); closedView('ページを読み込めませんでした。時間をおいて、もう一度お試しください。'); setLang(detectLang(), false); });
 </script>
+
 
 </body>
 </html>

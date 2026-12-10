@@ -90,7 +90,15 @@ export default function Rental({ onAuthError }) {
   };
 
   const saveAll = () =>
-    saveSettings({ contact: draft.contact, booking: draft.booking, news: draft.news, discounts: draft.discounts, seasons: draft.seasons, cancel: draft.cancel });
+    saveSettings({
+      contact: draft.contact,
+      booking: draft.booking,
+      news: draft.news,
+      discounts: draft.discounts,
+      seasons: draft.seasons,
+      cancel: draft.cancel,
+      translations: draft.translations,
+    });
 
   const toggleSite = async () => {
     const next = !settings.siteOpen;
@@ -224,6 +232,7 @@ export default function Rental({ onAuthError }) {
           ['cars', `車（${cars.length}）`],
           ['price', '割引・繁忙期・キャンセル'],
           ['hp', 'HPの設定'],
+          ['lang', '多言語'],
         ].map(([k, label]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
             {label}
@@ -319,6 +328,7 @@ export default function Rental({ onAuthError }) {
       )}
 
       {tab === 'price' && <PriceTab draft={draft} setDraft={setDraft} dirty={dirty} busy={busy} onSave={saveAll} />}
+      {tab === 'lang' && <LangTab cars={cars} draft={draft} setDraft={setDraft} dirty={dirty} busy={busy} onSave={saveAll} />}
       {tab === 'hp' && <HpTab draft={draft} setDraft={setDraft} dirty={dirty} busy={busy} onSave={saveAll} />}
 
       {editing && <CarModal car={editing} onClose={() => setEditing(null)} onSave={saveCar} onDelete={removeCar} onPhoto={photoChanged} />}
@@ -744,6 +754,89 @@ function HpTab({ draft, setDraft, dirty, busy, onSave }) {
         </button>
       </div>
 
+      <div className="rt-save">
+        {dirty && <span className="muted small">保存していない変更があります</span>}
+        <button type="button" className="btn gold" onClick={onSave} disabled={busy}>
+          {busy ? '保存中…' : '保存する'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const LANGS = [
+  ['en', 'English'],
+  ['zh', '中文（繁體）'],
+  ['ko', '한국어'],
+];
+
+// HPに出す、管理画面で入力した日本語の文を集める
+function collectJa(cars, d) {
+  const set = new Set();
+  const add = (v) => {
+    const t = String(v ?? '').trim();
+    if (t) set.add(t);
+  };
+  for (const c of cars) {
+    if (!c.published) continue;
+    add(c.name);
+    add(c.cls);
+    add(c.note);
+  }
+  for (const k of ['shop', 'hours', 'closed', 'address']) add(d.contact[k]);
+  for (const n of d.news) add(n.text);
+  for (const x of d.discounts) {
+    if (x.show === false) continue;
+    add(x.tag);
+    add(x.title);
+    add(x.big);
+    add(x.desc);
+  }
+  for (const x of d.seasons) add(x.label);
+  for (const x of d.cancel) add(x.label);
+  return [...set];
+}
+
+function LangTab({ cars, draft, setDraft, dirty, busy, onSave }) {
+  const tr = draft.translations || {};
+  const list = collectJa(cars, draft);
+  const set = (ja, l) => (e) =>
+    setDraft((d) => {
+      const cur = { ...(d.translations || {}) };
+      const row = { ...(cur[ja] || {}), [l]: e.target.value };
+      cur[ja] = row;
+      return { ...d, translations: cur };
+    });
+  const missing = list.filter((ja) => LANGS.some(([l]) => !tr[ja]?.[l]?.trim())).length;
+
+  return (
+    <div className="rt-stack">
+      <div className="card">
+        <h2>多言語（English・中文・한국어）</h2>
+        <p className="muted small">
+          HPの言語切り替えで、ここに入れた翻訳が使われます。空欄のところは、標準の翻訳があればそれを、なければ日本語のまま表示します。中文は繁体字（台湾・香港向け）です。
+          予約の申し込み文は、お客様の言語に関係なく日本語で届きます。
+        </p>
+        <p className="small">
+          <b>{list.length}</b> 件の文章のうち、3言語そろっていないものが <b>{missing}</b> 件
+        </p>
+        <div className="rt-stack">
+          {list.map((ja) => (
+            <div key={ja} className="rt-tr">
+              <p className="rt-tr-ja">{ja}</p>
+              <div className="grid2">
+                {LANGS.map(([l, name]) => (
+                  <label key={l}>
+                    {name}
+                    <input value={tr[ja]?.[l] || ''} onChange={set(ja, l)} maxLength={300} placeholder="標準の翻訳 / 日本語のまま" />
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+          {list.length === 0 && <p className="muted small">翻訳が必要な文章はまだありません。</p>}
+        </div>
+      </div>
       <div className="rt-save">
         {dirty && <span className="muted small">保存していない変更があります</span>}
         <button type="button" className="btn gold" onClick={onSave} disabled={busy}>
