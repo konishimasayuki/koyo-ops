@@ -47,7 +47,6 @@ export default withAuth(async (req, res, me) => {
         name: s.name,
         cls: s.cls,
         seats: s.seats,
-        bags: s.bags,
         note: s.note || '',
         photoUrl: s.photoUrl || '',
         hasPhoto: false,

@@ -165,7 +165,6 @@ export function cleanCar(input, base = {}) {
   if (input.name !== undefined) c.name = text(input.name, 60);
   if (input.cls !== undefined) c.cls = text(input.cls, 40);
   if (input.seats !== undefined) c.seats = num(input.seats, 0, 0, 99);
-  if (input.bags !== undefined) c.bags = num(input.bags, 0, 0, 99);
   if (input.note !== undefined) c.note = text(input.note, 200);
   if (input.published !== undefined) c.published = !!input.published;
   if (input.extraDay !== undefined) c.extraDay = Math.round(num(input.extraDay, 0, 0, 10000000));
@@ -181,7 +180,6 @@ export function publicCar(c) {
     cls: c.cls || '',
     name: c.name,
     seats: c.seats || 0,
-    bags: c.bags || 0,
     note: c.note || '',
     tiers: (c.tiers || []).map((t) => ({ hours: t.hours, price: t.price })),
     extraDay: c.extraDay || 0,
@@ -215,7 +213,6 @@ export const SEED_CARS = [
     name: 'アルファード・ヴェルファイア',
     cls: 'ハイクラスミニバン',
     seats: 7,
-    bags: 4,
     photoUrl: '/hp/hayatex-rental/cars/alphard.webp',
     t: [
       [6, 16500],
@@ -228,7 +225,6 @@ export const SEED_CARS = [
     name: 'メルセデス・ベンツ Eクラス',
     cls: 'ハイクラスセダン',
     seats: 5,
-    bags: 3,
     photoUrl: '/hp/hayatex-rental/cars/benz.webp',
     t: [
       [6, 19800],
@@ -241,7 +237,6 @@ export const SEED_CARS = [
     name: 'トヨタ ハイエース',
     cls: 'ワゴン（10人乗り）',
     seats: 10,
-    bags: 6,
     photoUrl: '/hp/hayatex-rental/cars/hiace.webp',
     t: [
       [6, 13200],
@@ -254,7 +249,6 @@ export const SEED_CARS = [
     name: 'トヨタ ヴォクシー',
     cls: 'ミニバン',
     seats: 7,
-    bags: 3,
     photoUrl: '',
     t: [
       [6, 8800],
@@ -267,7 +261,6 @@ export const SEED_CARS = [
     name: 'シエンタ・タンク・ルーミー',
     cls: 'コンパクト',
     seats: 5,
-    bags: 2,
     photoUrl: '',
     t: [
       [6, 5500],
@@ -280,7 +273,6 @@ export const SEED_CARS = [
     name: 'BRP スパイダー',
     cls: '三輪モーターサイクル',
     seats: 2,
-    bags: 1,
     photoUrl: '/hp/hayatex-rental/cars/spyder.webp',
     t: [
       [6, 19800],

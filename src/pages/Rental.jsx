@@ -251,7 +251,6 @@ export default function Rental({ onAuthError }) {
                   name: '',
                   cls: '',
                   seats: 5,
-                  bags: 2,
                   note: '',
                   published: false,
                   extraDay: '',
@@ -283,7 +282,7 @@ export default function Rental({ onAuthError }) {
                     <div className="rt-main">
                       <b>{c.name}</b>
                       <span className="rt-cls">
-                        {c.cls || 'クラス未設定'} ／ {c.seats}名 ／ 荷物{c.bags}個
+                        {c.cls || 'クラス未設定'} ／ {c.seats}名
                       </span>
                       <span className="rt-prices">
                         {(c.tiers || []).length === 0 ? (
@@ -477,10 +476,6 @@ function CarModal({ car, onClose, onSave, onDelete, onPhoto }) {
           <label>
             定員（名）
             <input inputMode="numeric" value={f.seats} onChange={set('seats')} />
-          </label>
-          <label>
-            荷物の目安（個）
-            <input inputMode="numeric" value={f.bags} onChange={set('bags')} />
           </label>
         </div>
 
