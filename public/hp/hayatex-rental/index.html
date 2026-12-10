@@ -85,8 +85,13 @@ section { padding: 72px 0; }
 .step { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; align-content: start; }
 .step-h { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
 .step-h i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--num); font-size: 16px; }
-.dt { display: grid; grid-template-columns: 44px 1fr 92px; gap: 8px; align-items: center; font-size: 13px; }
+.dt { display: grid; grid-template-columns: 44px minmax(0, 1fr) 96px; gap: 8px; align-items: center; font-size: 13px; }
 .dt label { color: var(--mute); font-weight: 700; }
+.dt > * { min-width: 0; }
+.dt .fld { box-sizing: border-box; max-width: 100%; height: 44px; -webkit-appearance: none; appearance: none; }
+.dt input[type=date] { text-align: left; display: block; line-height: 1.2; }
+.dt input[type=date]::-webkit-date-and-time-value { text-align: left; min-height: 1.2em; }
+.dt select.fld { padding-right: 8px; }
 .fld { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; font-size: 15px; }
 .fld:focus { outline: none; border-color: var(--navy2); box-shadow: 0 0 0 3px rgba(20,51,94,.15); }
 .choice { display: grid; gap: 8px; }
