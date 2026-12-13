@@ -61,7 +61,7 @@ section { padding: 72px 0; }
 .hd-tel[hidden] { display: none; }
 .hd-tel b { white-space: nowrap; font-family: var(--num); font-size: 24px; letter-spacing: .02em; }
 .hd-tel small { font-size: 11px; color: var(--mute); }
-.lang { appearance: none; -webkit-appearance: none; height: 40px; min-width: 0; max-width: 150px; padding: 0 30px 0 34px; border: 1px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2314335e' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") no-repeat 10px center; color: var(--navy); font: 700 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.lang { appearance: none; -webkit-appearance: none; height: 40px; min-width: 0; min-width: 128px; max-width: 160px; padding: 0 28px 0 34px; border: 1px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2314335e' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") no-repeat 10px center; color: var(--navy); font: 700 13px/1 inherit; font-family: inherit; cursor: pointer; }
 .lang:focus-visible { outline: 3px solid rgba(20,51,94,.3); }
 .hd-tel + .lang { margin-left: 4px; }
 .menu-btn { display: none; margin-left: auto; width: 48px; height: 48px; border: 1px solid var(--line); background: #fff; border-radius: 6px; }
@@ -76,6 +76,17 @@ section { padding: 72px 0; }
 .hero p { color: #cfd8e5; margin: 0 0 26px; font-size: 16px; max-width: 30em; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
 .hero-facts li { border: 1px solid rgba(201,164,92,.55); color: #f3e6c8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 55%; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,28,52,.93) 0%, rgba(10,28,52,.78) 38%, rgba(10,28,52,.18) 78%, rgba(10,28,52,.05) 100%), linear-gradient(0deg, rgba(10,28,52,.85) 0%, rgba(10,28,52,0) 32%); }
+.hero { min-height: 560px; }
+.hero-wind { opacity: .4; }
+.spy-film { position: relative; margin-top: 26px; border-radius: 12px; overflow: hidden; aspect-ratio: 21 / 9; background: #0a1c34; }
+.spy-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spy-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,28,52,.55), rgba(10,28,52,0) 45%); pointer-events: none; }
+.spy-film b { position: absolute; left: 22px; bottom: 16px; z-index: 1; color: #fff; font-family: var(--num); font-size: clamp(18px, 3vw, 30px); letter-spacing: .12em; }
+.spy-film b::before { content: ""; display: inline-block; width: 34px; height: 3px; background: var(--gold); vertical-align: middle; margin-right: 12px; }
+.car-img video { max-height: 150px; width: 100%; object-fit: contain; }
+.car-img:has(video) { background: #eef2f7; }
 .hero-car { position: relative; }
 .hero-car img { width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes drive { from { transform: translateX(90px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -235,6 +246,9 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
 .done textarea { min-height: 160px; font-size: 13px; }
 
 /* ---------- mobile ---------- */
+@media (max-width: 1400px) {
+  .hd-logo span { display: none; }
+}
 @media (max-width: 1240px) {
   .hd-in { gap: 14px; }
   .gnav a { padding: 10px 8px; font-size: 13px; }
@@ -248,7 +262,9 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
   .menu-btn { display: block; }
   .gnav.open { display: grid; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px 16px; gap: 2px; }
   .gnav.open a { padding: 14px 8px; border-bottom: 1px solid var(--sky); }
-  .hero { padding: 40px 0 130px; }
+  .hero { padding: 40px 0 130px; min-height: 0; }
+  .hero-shade { background: linear-gradient(180deg, rgba(10,28,52,.82) 0%, rgba(10,28,52,.62) 55%, rgba(10,28,52,.9) 100%); }
+  .spy-film { aspect-ratio: 16 / 10; }
   .hero-in { grid-template-columns: 1fr; }
   .hero-car img { width: 100%; margin: 0; }
   .steps { grid-template-columns: 1fr; }
@@ -295,6 +311,8 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
 
 <main id="top">
   <div class="hero">
+    <video class="hero-film" autoplay muted loop playsinline preload="auto" poster="/hp/hayatex-rental/video/hero-poster.jpg" aria-hidden="true"><source src="/hp/hayatex-rental/video/hero.mp4" type="video/mp4"></video>
+    <div class="hero-shade" aria-hidden="true"></div>
     <svg class="hero-wind" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-60 520 C 380 470, 820 300, 1500 90" stroke="#c9a45c" stroke-width="22" fill="none" opacity=".55"/>
       <path d="M-60 585 C 420 540, 900 380, 1500 190" stroke="#ffffff" stroke-width="10" fill="none" opacity=".10"/>
@@ -310,7 +328,7 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
           <li>運転手付きはハイヤーで</li>
         </ul>
       </div>
-      <div class="hero-car"><img src="/hp/hayatex-rental/img/hero.webp" alt="ヴェルファイア"></div>
+      <div class="hero-car" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -386,6 +404,7 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
     <div class="wrap">
       <h2>BRPスパイダーのご紹介</h2>
       <p class="lead">前に2輪、後ろに1輪。バイクの開放感と、車のような安定感をあわせ持つ三輪モーターサイクルです。阿蘇・菊池の景色の中を、風を感じながら走れます。</p>
+      <div class="spy-film"><video autoplay muted loop playsinline preload="metadata" poster="/hp/hayatex-rental/video/spyder-poster.jpg" aria-hidden="true"><source src="/hp/hayatex-rental/video/spyder.mp4" type="video/mp4"></video><b>CAN-AM SPYDER</b></div>
       <div class="spy">
         <article class="spy-card">
           <img src="/hp/hayatex-rental/cars/spyder-f3.webp" alt="BRP スパイダー F3-S" loading="lazy">
@@ -667,7 +686,7 @@ function renderLists() {
   // 車種カード
   $('#fleetGrid').innerHTML = CARS.map((c, i) => `
     <article class="car">
-      <div class="car-img">${c.img ? `<img src="${esc(c.img)}" alt="${esc(T(c.name))}" loading="lazy">` : SILHOUETTE}</div>
+      <div class="car-img">${/アルファード/.test(c.name) ? '<video autoplay muted loop playsinline preload="metadata" poster="' + esc(c.img || '') + '" aria-label="' + esc(T(c.name)) + '"><source src="/hp/hayatex-rental/video/alphard.mp4" type="video/mp4"></video>' : c.img ? `<img src="${esc(c.img)}" alt="${esc(T(c.name))}" loading="lazy">` : SILHOUETTE}</div>
       <div class="car-body">
         <div class="car-cls">${esc(T(c.cls))}</div>
         <h3>${esc(T(c.name))}</h3>
@@ -860,6 +879,8 @@ $('#menuBtn').addEventListener('click', () => {
 });
 for (const a of document.querySelectorAll('#gnav a')) a.addEventListener('click', () => { $('#gnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); });
 
+// 動きを減らす設定の人には動画を止める
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const stop = () => { for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); } }; stop(); setTimeout(stop, 800); }
 // 起動
 fetch(API, { cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
