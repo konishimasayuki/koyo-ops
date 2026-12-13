@@ -86,7 +86,8 @@ section { padding: 72px 0; }
 .hero-car { position: relative; }
 .hero-src { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 .hero-car canvas { display: none; width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
-.hero-car.live canvas { display: block; }
+.hero-car.live canvas { display: block; position: relative; z-index: 1; }
+.hero-car.live::after { content: ""; position: absolute; left: 8%; right: 2%; bottom: 12%; height: 11%; z-index: 0; background: radial-gradient(closest-side, rgba(0,0,0,.85), rgba(0,0,0,0)); filter: blur(4px); }
 .hero-car.live #heroImg { display: none; }
 .hero-car img { width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes drive { from { transform: translateX(90px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -891,13 +892,14 @@ for (const a of document.querySelectorAll('#gnav a')) a.addEventListener('click'
     ctx.drawImage(v, 0, 0, W, H);
     const im = ctx.getImageData(0, 0, W, H), d = im.data;
     for (let i = 0; i < d.length; i += 4) {
-      const r = d[i], g = d[i + 1], b = d[i + 2], m = r > b ? r : b, k = g - m;
-      if (k > 14) {
-        d[i + 3] = k >= 38 ? 0 : ((38 - k) * 255) / 24;
-        const e = k >= 38 ? 0 : 0.6;
-        d[i] = r * e;
-        d[i + 1] = m * e;
-        d[i + 2] = b * e;
+      const r = d[i], g = d[i + 1], bl = d[i + 2], m = r > bl ? r : bl;
+      // 車体は無彩色。緑がかった画素（背景・地面の影）だけを透明にする
+      const t = (g - m) / (g + 4);
+      if (t > 0.05) {
+        d[i + 3] = t >= 0.16 ? 0 : ((0.16 - t) * 255) / 0.11;
+        d[i] = r * 0.5;
+        d[i + 1] = m * 0.5;
+        d[i + 2] = bl * 0.5;
       }
     }
     ctx.putImageData(im, 0, 0);
