@@ -76,10 +76,6 @@ section { padding: 72px 0; }
 .hero p { color: #cfd8e5; margin: 0 0 26px; font-size: 16px; max-width: 30em; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
 .hero-facts li { border: 1px solid rgba(201,164,92,.55); color: #f3e6c8; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
-.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 55%; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,28,52,.93) 0%, rgba(10,28,52,.78) 38%, rgba(10,28,52,.18) 78%, rgba(10,28,52,.05) 100%), linear-gradient(0deg, rgba(10,28,52,.85) 0%, rgba(10,28,52,0) 32%); }
-.hero { min-height: 560px; }
-.hero-wind { opacity: .4; }
 .spy-film { position: relative; margin-top: 26px; border-radius: 12px; overflow: hidden; aspect-ratio: 21 / 9; background: #0a1c34; }
 .spy-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .spy-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,28,52,.55), rgba(10,28,52,0) 45%); pointer-events: none; }
@@ -88,6 +84,10 @@ section { padding: 72px 0; }
 .car-img video { max-height: 150px; width: 100%; object-fit: contain; }
 .car-img:has(video) { background: #eef2f7; }
 .hero-car { position: relative; }
+.hero-src { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+.hero-car canvas { display: none; width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.hero-car.live canvas { display: block; }
+.hero-car.live #heroImg { display: none; }
 .hero-car img { width: 118%; max-width: none; margin-left: -6%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)); animation: drive 1.2s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes drive { from { transform: translateX(90px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -262,11 +262,10 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
   .menu-btn { display: block; }
   .gnav.open { display: grid; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px 16px; gap: 2px; }
   .gnav.open a { padding: 14px 8px; border-bottom: 1px solid var(--sky); }
-  .hero { padding: 40px 0 130px; min-height: 0; }
-  .hero-shade { background: linear-gradient(180deg, rgba(10,28,52,.82) 0%, rgba(10,28,52,.62) 55%, rgba(10,28,52,.9) 100%); }
+  .hero { padding: 40px 0 130px; }
   .spy-film { aspect-ratio: 16 / 10; }
   .hero-in { grid-template-columns: 1fr; }
-  .hero-car img { width: 100%; margin: 0; }
+  .hero-car img, .hero-car canvas { width: 100%; margin: 0; }
   .steps { grid-template-columns: 1fr; }
   .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -311,8 +310,6 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
 
 <main id="top">
   <div class="hero">
-    <video class="hero-film" autoplay muted loop playsinline preload="auto" poster="/hp/hayatex-rental/video/hero-poster.jpg" aria-hidden="true"><source src="/hp/hayatex-rental/video/hero.mp4" type="video/mp4"></video>
-    <div class="hero-shade" aria-hidden="true"></div>
     <svg class="hero-wind" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-60 520 C 380 470, 820 300, 1500 90" stroke="#c9a45c" stroke-width="22" fill="none" opacity=".55"/>
       <path d="M-60 585 C 420 540, 900 380, 1500 190" stroke="#ffffff" stroke-width="10" fill="none" opacity=".10"/>
@@ -328,7 +325,11 @@ dialog::backdrop { background: rgba(7,20,39,.6); }
           <li>運転手付きはハイヤーで</li>
         </ul>
       </div>
-      <div class="hero-car" aria-hidden="true"></div>
+      <div class="hero-car">
+        <video id="heroSrc" class="hero-src" muted loop playsinline preload="auto" aria-hidden="true"><source src="/hp/hayatex-rental/video/alphard-key.mp4" type="video/mp4"></video>
+        <canvas id="heroCv" width="800" height="450" role="img" aria-label="ヴェルファイア"></canvas>
+        <img id="heroImg" src="/hp/hayatex-rental/img/hero.webp" alt="ヴェルファイア">
+      </div>
     </div>
   </div>
 
@@ -879,8 +880,39 @@ $('#menuBtn').addEventListener('click', () => {
 });
 for (const a of document.querySelectorAll('#gnav a')) a.addEventListener('click', () => { $('#gnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); });
 
+// ---- トップの車：グリーンバック動画の緑を消して、背景になじませて表示 ----
+(() => {
+  const v = $('#heroSrc'), cv = $('#heroCv'), box = $('.hero-car');
+  if (!v || !cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const W = cv.width, H = cv.height;
+  let on = false;
+  const draw = () => {
+    ctx.drawImage(v, 0, 0, W, H);
+    const im = ctx.getImageData(0, 0, W, H), d = im.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2], m = r > b ? r : b, k = g - m;
+      if (k > 14) {
+        d[i + 3] = k >= 38 ? 0 : ((38 - k) * 255) / 24;
+        const e = k >= 38 ? 0 : 0.6;
+        d[i] = r * e;
+        d[i + 1] = m * e;
+        d[i + 2] = b * e;
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+    if (!on) { on = true; box.classList.add('live'); }
+  };
+  const loop = () => {
+    if (!v.paused && v.readyState >= 2) draw();
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
+  };
+  v.addEventListener('playing', loop, { once: true });
+  v.play().catch(() => { /* 再生できない環境では静止画のまま */ });
+})();
+
 // 動きを減らす設定の人には動画を止める
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const stop = () => { for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); } }; stop(); setTimeout(stop, 800); }
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const stop = () => { for (const v of document.querySelectorAll('video:not(.hero-src)')) { v.removeAttribute('autoplay'); v.pause(); } }; stop(); setTimeout(stop, 800); }
 // 起動
 fetch(API, { cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
