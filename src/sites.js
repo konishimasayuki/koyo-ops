@@ -3,6 +3,7 @@ export const SITES = [
   {
     company: '浩洋国際',
     items: [
+      { slug: 'koyo-group', name: 'グループHP', note: 'KOYOグループ（浩洋国際・HayateX・GTO）の紹介サイト' },
       { slug: 'koyo-corporate', name: '会社HP', note: '浩洋国際株式会社のコーポレートサイト' },
       { slug: 'koyo-rental', name: 'レンタカー（国内）HP', note: 'ハイクラスレンタカーの予約・料金' },
       { slug: 'koyo-rental-global', name: 'レンタカー（海外）HP', note: '英語・繁体字・韓国語' },

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOYO GROUP｜浩洋国際・HayateX・GTO</title>
+<meta name="description" content="熊本県菊池郡大津町のKOYOグループ。自動車販売・買取、レンタカー、タクシー、アドトラック。クルマのことを、ぜんぶ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1117;--navy:#0a2144;--gold:#c9a65a;--gold-d:#8a6a26;--paper:#f6f4ef;--line:#d9d4c7;--mute:#5d6470;--pink:#d6197a;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Michroma',sans-serif;letter-spacing:.08em}
+.wrap{width:min(1240px,90vw);margin:0 auto}
+
+/* ---------- ローディング ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:transform 1s var(--ease) .2s}
+.loader img{width:min(320px,60vw);opacity:0;animation:ldIn .9s var(--ease) .1s forwards}
+.loader .bar{position:absolute;left:50%;bottom:22%;width:160px;height:2px;margin-left:-80px;background:rgba(255,255,255,.15);overflow:hidden}
+.loader .bar i{display:block;height:100%;width:100%;background:var(--gold);transform:translateX(-100%);animation:ldBar 1.2s var(--ease) forwards}
+.loaded .loader{transform:translateY(-100%)}
+@keyframes ldIn{to{opacity:1}}
+@keyframes ldBar{to{transform:none}}
+
+/* ---------- ヘッダー ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s var(--ease),background .4s}
+.hd.solid{background:rgba(246,244,239,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd.hide{transform:translateY(-100%)}
+.hd-in{display:flex;align-items:center;gap:32px;height:84px;padding:0 4vw}
+.hd-logo img{height:34px}
+.gnav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.gnav>div{position:relative}
+.gnav a.top{display:block;padding:10px 16px;font-size:13px;font-weight:700;letter-spacing:.06em}
+.gnav a.top span{display:block;font-family:'Michroma';font-size:10px;letter-spacing:.14em;color:var(--gold-d);line-height:1}
+.gnav a.top:hover{color:var(--gold-d)}
+.mega{position:absolute;left:50%;top:100%;width:640px;margin-left:-320px;padding:22px;background:#fff;border-radius:16px;box-shadow:0 30px 60px rgba(13,17,23,.15);display:grid;grid-template-columns:repeat(5,1fr);gap:12px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.35s var(--ease)}
+.gnav>div:hover .mega,.gnav>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega a{display:grid;gap:8px;font-size:12px;font-weight:700;text-align:center}
+.mega a .ic{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--paper);transition:.3s}
+.mega a:hover .ic{background:var(--navy);color:var(--gold)}
+.mega svg{width:52%;height:52%}
+.hd-cta{padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;transition:.3s}
+.hd-cta:hover{background:var(--gold-d)}
+.menu-btn{display:none;margin-left:auto;width:48px;height:48px;border:0;background:var(--ink);border-radius:50%;cursor:pointer;position:relative}
+.menu-btn i{position:absolute;left:14px;right:14px;height:2px;background:#fff;transition:.3s}
+.menu-btn i:nth-child(1){top:19px}.menu-btn i:nth-child(2){top:27px}
+.nav-open .menu-btn i:nth-child(1){top:23px;transform:rotate(45deg)}
+.nav-open .menu-btn i:nth-child(2){top:23px;transform:rotate(-45deg)}
+.spnav{position:fixed;inset:0;z-index:40;background:var(--ink);color:#fff;padding:120px 8vw 40px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 44px) 42px);transition:clip-path .7s var(--ease)}
+.nav-open .spnav{clip-path:circle(150% at calc(100% - 44px) 42px)}
+.spnav a{font-size:22px;font-weight:700;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.spnav a span{font-family:'Michroma';font-size:11px;color:var(--gold);margin-right:14px}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+.blob{position:absolute;right:-8vw;top:50%;width:min(68vw,880px);aspect-ratio:1;margin-top:calc(min(68vw,880px)/-2);background:conic-gradient(from 200deg,#0a2144,#1d4c8f,#c9a65a,#f1dfb0,#0a2144);filter:blur(2px);opacity:.78;animation:blob 18s ease-in-out infinite,spin 40s linear infinite}
+.blob::after{content:"";position:absolute;inset:14%;border-radius:inherit;background:var(--paper);opacity:.18}
+@keyframes blob{0%,100%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%}33%{border-radius:61% 39% 44% 56%/58% 61% 39% 42%}66%{border-radius:37% 63% 55% 45%/38% 49% 51% 62%}}
+@keyframes spin{to{rotate:360deg}}
+.hero-copy{position:relative;z-index:2}
+.hero h1{margin:0;font-family:'Michroma',sans-serif;font-weight:400;font-size:clamp(44px,9.4vw,148px);line-height:1.08;letter-spacing:.02em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.12s}.hero h1 .ln:nth-child(3)>span{transition-delay:.24s}
+.hero h1 .gold{color:var(--gold-d)}
+.loaded.go .hero h1 .ln>span{transform:none}
+.hero-sub{margin:38px 0 0;max-width:520px;font-size:clamp(15px,1.4vw,18px);font-weight:500;opacity:0;transform:translateY(20px);transition:1s var(--ease) .6s}
+.hero-sub b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:900;margin-bottom:8px}
+.loaded.go .hero-sub{opacity:1;transform:none}
+.scroll{position:absolute;left:4vw;bottom:32px;display:flex;align-items:center;gap:14px;font-family:'Michroma';font-size:10px;letter-spacing:.3em;writing-mode:vertical-rl}
+.scroll::after{content:"";width:1px;height:70px;background:linear-gradient(var(--ink) 50%,transparent 50%) 0 0/1px 200%;animation:sc 1.8s linear infinite}
+@keyframes sc{to{background-position:0 -140px}}
+
+/* ---------- 共通の見出し ---------- */
+section{position:relative}
+.sec{padding:clamp(90px,13vw,180px) 0}
+.ttl{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin:0 0 44px}
+.ttl .en{font-size:clamp(36px,6vw,80px);line-height:1;color:var(--ink)}
+.ttl small{font-size:14px;font-weight:700;color:var(--gold-d);letter-spacing:.1em}
+.lead{font-size:clamp(20px,2.4vw,32px);font-weight:900;line-height:1.6;margin:0 0 24px}
+.txt{color:#2c323b;font-size:15px;max-width:620px}
+[data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r="mask"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
+[data-r="mask"].in{clip-path:inset(0)}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:16px 30px;border-radius:999px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;transition:.35s var(--ease)}
+.btn i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:.35s var(--ease)}
+.btn:hover{background:var(--ink);color:#fff}.btn:hover i{background:var(--gold);transform:translateX(4px)}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:center}
+.about-vis{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--ink)}
+.about-vis .road{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(201,166,90,.16) 46px 48px)}
+.about-vis img{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%)}
+.about-vis .tag{position:absolute;left:24px;bottom:22px;color:var(--gold);font-family:'Michroma';font-size:11px;letter-spacing:.3em}
+.deco{position:absolute;pointer-events:none;font-family:'Michroma';color:transparent;-webkit-text-stroke:1px var(--line);font-size:clamp(80px,16vw,240px);line-height:1;white-space:nowrap}
+
+/* ---------- BUSINESS ---------- */
+.biz-head{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;margin-bottom:60px}
+.diagram{position:relative;aspect-ratio:1;max-width:440px;justify-self:end;width:100%}
+.diagram .core{position:absolute;inset:34%;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--gold);font-family:'Michroma';font-size:clamp(11px,1.2vw,15px);text-align:center;line-height:1.5}
+.diagram .orbit{position:absolute;inset:6%;border:1px dashed var(--gold);border-radius:50%;animation:spin 60s linear infinite}
+.diagram .node{position:absolute;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(13,17,23,.08);display:grid;place-items:center;text-align:center;font-size:clamp(11px,1.1vw,14px);font-weight:900;line-height:1.3}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 2;position:relative;border-radius:24px;overflow:hidden;background:#fff;transition:transform .5s var(--ease),box-shadow .5s}
+.card:nth-child(4),.card:nth-child(5){grid-column:span 3}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px rgba(13,17,23,.12)}
+.card .vis{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .vis svg{width:42%;height:auto;transition:transform .8s var(--ease)}
+.card:hover .vis svg{transform:scale(1.1) translateX(4%)}
+.card .vis::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 30px,rgba(255,255,255,.06) 30px 31px)}
+.card .no{position:absolute;left:20px;top:16px;font-family:'Michroma';font-size:12px;letter-spacing:.2em}
+.card .body{padding:22px 26px 28px}
+.card .cat{font-family:'Michroma';font-size:10px;letter-spacing:.24em;color:var(--gold-d)}
+.card h3{margin:4px 0 6px;font-size:22px;font-weight:900}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.8}
+.card .co{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--line)}
+
+/* ---------- STRENGTH（横スクロール） ---------- */
+.hz{height:500vh;background:var(--ink);color:#fff}
+.hz-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz-top{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw;margin-bottom:40px}
+.hz-top .ttl{margin:0}.hz-top .ttl .en{color:#fff}
+.hz-count{font-family:'Michroma';font-size:14px;letter-spacing:.2em;color:var(--gold)}
+.hz-count b{font-size:28px;color:#fff;font-weight:400}
+.hz-track{display:flex;gap:4vw;padding:0 4vw;will-change:transform}
+.slide{flex:0 0 min(78vw,760px);aspect-ratio:16/10;border-radius:28px;position:relative;overflow:hidden;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(140deg,#16233a,#0a2144 60%,#122d58)}
+.slide:nth-child(even){background:linear-gradient(140deg,#1d1a12,#2a2414 60%,#3a3018)}
+.slide .big{position:absolute;right:-2%;top:-8%;font-family:'Michroma';font-size:clamp(120px,22vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,166,90,.45)}
+.slide h3{margin:0 0 12px;font-size:clamp(22px,3vw,38px);font-weight:900;line-height:1.4}
+.slide p{margin:0;max-width:520px;color:#c9ced8;font-size:clamp(13px,1.2vw,15px)}
+.hz-bar{margin:40px 4vw 0;height:1px;background:rgba(255,255,255,.18)}
+.hz-bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- GROUP ---------- */
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.co-card{border-radius:24px;background:#fff;padding:36px 30px 30px;display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);transition:.5s var(--ease)}
+.co-card:hover{border-color:var(--ink);transform:translateY(-6px)}
+.co-card .lg{height:110px;display:grid;place-items:center;border-radius:16px;background:var(--paper)}
+.co-card .lg img{max-height:66px;width:auto;max-width:80%}
+.co-card h3{margin:0;font-size:19px;font-weight:900}
+.co-card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.co-card li{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--paper)}
+.co-card p{margin:0;font-size:14px;color:var(--mute);flex-grow:1}
+.co-card .links{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:14px}
+.co-card .links a{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:6px 0}
+.co-card .links a:hover{color:var(--gold-d)}
+
+/* ---------- マーキー ---------- */
+.mq{overflow:hidden;padding:40px 0;border-block:1px solid var(--line)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-item{display:flex;align-items:center;gap:22px;padding:0 34px;white-space:nowrap}
+.mq-item .en{font-size:clamp(28px,4vw,54px)}
+.mq-item small{font-size:13px;font-weight:700;color:var(--mute)}
+.mq-item svg{width:46px;height:46px;color:var(--gold-d)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 会社概要 ---------- */
+.outline{display:grid;grid-template-columns:260px 1fr;gap:6vw}
+.dl{border-top:1px solid var(--ink)}
+.dl div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dl dt{font-weight:700}
+.dl dd{margin:0}
+
+/* ---------- 締めのリンク ---------- */
+.cta{display:grid;grid-template-columns:1fr 1fr}
+.cta a{position:relative;min-height:46vh;padding:6vw;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden}
+.cta a::before{content:"";position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.cta a:first-child::before{background:linear-gradient(135deg,#0a2144,#1d4c8f)}
+.cta a:last-child::before{background:linear-gradient(135deg,#1a1712,#5a4720)}
+.cta a:hover::before{transform:scale(1.06)}
+.cta a>*{position:relative}
+.cta .en{font-size:clamp(34px,5vw,68px);line-height:1}
+.cta p{margin:10px 0 24px;font-weight:700}
+.cta .arw{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:.4s var(--ease)}
+.cta a:hover .arw{background:var(--gold);border-color:var(--gold);transform:translateX(8px)}
+
+/* ---------- フッター ---------- */
+.ft{background:var(--ink);color:#c9ced8;padding:80px 0 30px;font-size:13px}
+.ft-in{display:grid;grid-template-columns:1.2fr 2fr;gap:6vw}
+.ft-logos{display:flex;flex-direction:column;gap:22px}
+.ft-logos img{height:40px;width:auto}
+.ft-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ft-nav b{display:block;color:#fff;font-family:'Michroma';font-size:11px;letter-spacing:.2em;margin-bottom:10px}
+.ft-nav a{display:block;padding:4px 0}
+.ft-nav a:hover{color:var(--gold)}
+.copy{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-family:'Inter';font-size:11px;letter-spacing:.1em}
+
+/* ---------- スマホ ---------- */
+@media (max-width:960px){
+  .gnav,.hd-cta{display:none}.menu-btn{display:block}
+  .about-grid,.biz-head,.outline,.ft-in{grid-template-columns:1fr}
+  .diagram{justify-self:center;max-width:340px}
+  .cards{grid-template-columns:1fr}.card,.card:nth-child(4),.card:nth-child(5){grid-column:auto}
+  .group{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}.cta a{min-height:36vh}
+  .dl div{grid-template-columns:1fr;gap:4px}
+  .hz{height:auto}.hz-pin{position:static;height:auto;padding:90px 0}
+  .hz-track{flex-direction:column;transform:none!important}.slide{flex:none;width:auto;aspect-ratio:auto;min-height:320px}
+  .hz-bar,.hz-count{display:none}
+  .ft-nav{grid-template-columns:1fr 1fr}
+  .blob{right:-30vw;width:110vw;margin-top:-55vw;top:30%;opacity:.55}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-r],[data-r="mask"]{opacity:1;transform:none;clip-path:none}
+  .hero h1 .ln>span,.hero-sub{transform:none;opacity:1}
+  .loader{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-new" viewBox="0 0 120 80"><path fill="currentColor" d="M8 60c0-4 2-7 6-8l18-4 14-13c3-2 6-3 9-3h30c4 0 7 1 9 4l11 12 9 2c4 1 6 4 6 8v4c0 2-1 3-3 3h-6a10 10 0 0 0-20 0H40a10 10 0 0 0-20 0h-9c-2 0-3-1-3-3z"/><circle cx="30" cy="68" r="7" fill="currentColor"/><circle cx="96" cy="68" r="7" fill="currentColor"/><path fill="currentColor" d="M100 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></symbol>
+  <symbol id="i-buy" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="6"/><path d="M26 20l14 20 14-20M40 40v22M28 42h24M28 51h24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="i-rent" viewBox="0 0 80 80"><circle cx="24" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="7"/><path d="M40 40h34M62 40v14M74 40v10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="i-taxi" viewBox="0 0 120 84"><rect x="42" y="2" width="36" height="14" rx="3" fill="currentColor"/><path fill="currentColor" d="M8 62c0-4 2-7 6-8l18-4 14-13c3-2 6-3 9-3h30c4 0 7 1 9 4l11 12 9 2c4 1 6 4 6 8v6c0 2-1 3-3 3h-6a10 10 0 0 0-20 0H40a10 10 0 0 0-20 0h-9c-2 0-3-1-3-3z"/><circle cx="30" cy="70" r="8" fill="currentColor"/><circle cx="96" cy="70" r="8" fill="currentColor"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 130 84"><rect x="4" y="8" width="84" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="6"/><path d="M22 26h48M22 40h30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path fill="currentColor" d="M92 26h18c3 0 5 1 7 3l9 12c1 2 2 4 2 6v11c0 2-1 3-3 3H92z"/><path fill="currentColor" d="M4 58h88v6H4z"/><circle cx="26" cy="70" r="9" fill="currentColor"/><circle cx="108" cy="70" r="9" fill="currentColor"/></symbol>
+  <symbol id="i-car" viewBox="0 0 120 80"><path fill="currentColor" d="M8 56c0-4 2-7 6-8l18-4 14-13c3-2 6-3 9-3h30c4 0 7 1 9 4l11 12 9 2c4 1 6 4 6 8v6c0 2-1 3-3 3h-6a10 10 0 0 0-20 0H40a10 10 0 0 0-20 0h-9c-2 0-3-1-3-3z"/><circle cx="30" cy="64" r="8" fill="currentColor"/><circle cx="96" cy="64" r="8" fill="currentColor"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true"><img src="img/koyo-w.webp" alt=""><div class="bar"><i></i></div></div>
+
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="hd-logo" href="#top" aria-label="KOYO GROUP トップへ"><img src="img/koyo-b.webp" alt="浩洋国際株式会社 KOYO"></a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <div><a class="top" href="#about"><span>ABOUT</span>私たちについて</a></div>
+      <div><a class="top" href="#business"><span>BUSINESS</span>事業紹介</a>
+        <div class="mega">
+          <a href="#business"><span class="ic"><svg><use href="#i-new"/></svg></span>車販売</a>
+          <a href="#business"><span class="ic"><svg><use href="#i-buy"/></svg></span>車買取</a>
+          <a href="/hp/hayatex-rental/"><span class="ic"><svg><use href="#i-rent"/></svg></span>レンタカー</a>
+          <a href="/hp/hayatex-taxi/"><span class="ic"><svg><use href="#i-taxi"/></svg></span>タクシー</a>
+          <a href="/hp/gto-adtruck/"><span class="ic"><svg><use href="#i-ad"/></svg></span>アドトラック</a>
+        </div>
+      </div>
+      <div><a class="top" href="#strength"><span>STRENGTH</span>私たちの強み</a></div>
+      <div><a class="top" href="#group"><span>GROUP</span>グループ会社</a></div>
+      <div><a class="top" href="#company"><span>COMPANY</span>会社概要</a></div>
+    </nav>
+    <a class="hd-cta" href="#group">お問い合わせ</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="spnav" aria-label="スマホ用メニュー">
+  <a href="#about"><span>01</span>私たちについて</a>
+  <a href="#business"><span>02</span>事業紹介</a>
+  <a href="#strength"><span>03</span>私たちの強み</a>
+  <a href="#group"><span>04</span>グループ会社</a>
+  <a href="#company"><span>05</span>会社概要</a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="blob" data-speed="-0.15" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <h1 aria-label="KOYO GROUP DRIVE YOUR LIFE.">
+        <span class="ln"><span>KOYO GROUP</span></span>
+        <span class="ln"><span>DRIVE</span></span>
+        <span class="ln"><span>YOUR <span class="gold">LIFE.</span></span></span>
+      </h1>
+      <p class="hero-sub"><b>クルマのことを、ぜんぶ。</b>買う、売る、借りる、乗る、伝える。熊本・菊池エリアから、クルマにまつわるすべてを一つのグループでお届けします。</p>
+    </div>
+    <div class="scroll">SCROLL</div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="deco" style="left:-2vw;top:40px" data-speed="0.12" aria-hidden="true">ABOUT US</div>
+    <div class="wrap about-grid">
+      <div>
+        <div class="ttl" data-r><span class="en">ABOUT</span><small>私たちについて</small></div>
+        <p class="lead" data-r>地元・菊池から、<br>移動と暮らしを支える。</p>
+        <p class="txt" data-r>KOYOグループは、熊本県菊池郡大津町に拠点を置く浩洋国際株式会社を中心に、HayateX株式会社、株式会社GTOが力を合わせる企業グループです。自動車の販売・買取から、レンタカー、タクシー、アドトラックまで。地域の皆さまと、この地を訪れる方々の「クルマのこと」を、ワンストップでお手伝いします。</p>
+        <p data-r style="margin-top:34px"><a class="btn" href="#business">事業を見る<i>→</i></a></p>
+      </div>
+      <div class="about-vis" data-r="mask">
+        <div class="road" data-speed="0.08"></div>
+        <img src="img/koyo-w.webp" alt="浩洋国際株式会社 KOYO">
+        <span class="tag">KIKUCHI / OZU, KUMAMOTO</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="business" style="background:#efece4">
+    <div class="wrap">
+      <div class="biz-head">
+        <div>
+          <div class="ttl" data-r><span class="en">BUSINESS</span><small>事業紹介</small></div>
+          <p class="lead" data-r>買う・売る・借りる・乗る・伝える。<br>5つの事業で、クルマのすべてを。</p>
+          <p class="txt" data-r>グループ3社がそれぞれの得意分野を担い、ひとつの窓口のように連携しています。</p>
+        </div>
+        <div class="diagram" data-r aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="core">KOYO<br>GROUP</div>
+          <div class="node" style="left:50%;top:9%">車販売</div>
+          <div class="node" style="left:89%;top:37%">車買取</div>
+          <div class="node" style="left:74%;top:83%">レンタ<br>カー</div>
+          <div class="node" style="left:26%;top:83%">タクシー</div>
+          <div class="node" style="left:11%;top:37%">アド<br>トラック</div>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card" data-r>
+          <div class="vis" style="background:#0a2144;color:#c9a65a"><span class="no" style="color:#fff">01</span><svg viewBox="0 0 120 80"><use href="#i-new"/></svg></div>
+          <div class="body"><span class="cat">CAR SALES</span><h3>車販売</h3><p>新車・中古車・輸入車まで、ご予算と使い方に合わせた一台をご提案します。</p><span class="co">浩洋国際</span></div>
+        </article>
+        <article class="card" data-r>
+          <div class="vis" style="background:#c9a65a;color:#0d1117"><span class="no">02</span><svg viewBox="0 0 80 80"><use href="#i-buy"/></svg></div>
+          <div class="body"><span class="cat">CAR BUYING</span><h3>車買取</h3><p>乗り換えの下取りから、使わなくなったクルマの買取まで、まずは査定からご相談ください。</p><span class="co">浩洋国際</span></div>
+        </article>
+        <article class="card" data-r>
+          <div class="vis" style="background:#1d4c8f;color:#fff"><span class="no">03</span><svg viewBox="0 0 80 80"><use href="#i-rent"/></svg></div>
+          <div class="body"><span class="cat">RENT-A-CAR</span><h3>レンタカー</h3><p>アルファードやベンツなどのハイクラス車、10人乗りのハイエース、三輪のスパイダーまで。空港でのお渡しにも対応します。</p><span class="co">浩洋国際・HayateX</span></div>
+        </article>
+        <article class="card" data-r>
+          <div class="vis" style="background:#0d1117;color:#c9a65a"><span class="no" style="color:#fff">04</span><svg viewBox="0 0 120 84"><use href="#i-taxi"/></svg></div>
+          <div class="body"><span class="cat">TAXI</span><h3>タクシー</h3><p>空港への送迎、観光、ビジネスの移動に。運転をまかせたい日の、快適な足になります。</p><span class="co">HayateX</span></div>
+        </article>
+        <article class="card" data-r>
+          <div class="vis" style="background:#d6197a;color:#fff"><span class="no">05</span><svg viewBox="0 0 130 84"><use href="#i-ad"/></svg></div>
+          <div class="body"><span class="cat">AD TRUCK</span><h3>アドトラック</h3><p>街を走る大型ビジョンで、イベントや催事、お祭りの告知を。走る広告で、まちに話題をつくります。</p><span class="co">GTO</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hz" id="strength">
+    <div class="hz-pin">
+      <div class="hz-top">
+        <div class="ttl"><span class="en">STRENGTH</span><small style="color:var(--gold)">私たちの強み</small></div>
+        <div class="hz-count"><b id="hzNo">01</b> / 05</div>
+      </div>
+      <div class="hz-track" id="hzTrack">
+        <div class="slide"><span class="big">01</span><h3>地元・菊池に根ざして</h3><p>菊池郡大津町を拠点に、地域の暮らしと仕事の移動を、顔の見える距離で支えます。</p></div>
+        <div class="slide"><span class="big">02</span><h3>空港から、車で約30分</h3><p>阿蘇くまもと空港に近い立地を活かし、空港でのお渡し・送迎にも対応します。</p></div>
+        <div class="slide"><span class="big">03</span><h3>ハイクラスの車両</h3><p>大切なお客様の送迎や、家族の旅行にふさわしい、上質な車両をそろえています。</p></div>
+        <div class="slide"><span class="big">04</span><h3>ワンストップの窓口</h3><p>買う、売る、借りる、乗る。クルマの用事をグループの中でまとめて相談できます。</p></div>
+        <div class="slide"><span class="big">05</span><h3>クルマで、伝える</h3><p>アドトラックで、地域のイベントやお店の魅力を、まちじゅうに届けます。</p></div>
+      </div>
+      <div class="hz-bar"><i id="hzBar"></i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="group">
+    <div class="wrap">
+      <div class="ttl" data-r><span class="en">GROUP</span><small>グループ会社</small></div>
+      <div class="group">
+        <article class="co-card" data-r>
+          <div class="lg"><img src="img/koyo-b.webp" alt="浩洋国際株式会社"></div>
+          <h3>浩洋国際株式会社</h3>
+          <ul><li>車販売</li><li>車買取</li><li>レンタカー</li><li>建設</li></ul>
+          <p>グループの中心となる会社です。自動車の販売・買取とレンタカー、建設事業を行っています。</p>
+          <div class="links"><a href="/hp/koyo-corporate/">会社のサイト<span>→</span></a><a href="/hp/koyo-rental/">レンタカー<span>→</span></a></div>
+        </article>
+        <article class="co-card" data-r>
+          <div class="lg"><img src="img/hx-b.webp" alt="HayateX株式会社"></div>
+          <h3>HayateX株式会社</h3>
+          <ul><li>タクシー</li><li>レンタカー</li></ul>
+          <p>タクシーとハイクラス車のレンタカーで、地域と空港をつなぐ移動を担います。</p>
+          <div class="links"><a href="/hp/hayatex-taxi/">タクシー<span>→</span></a><a href="/hp/hayatex-rental/">レンタカー<span>→</span></a></div>
+        </article>
+        <article class="co-card" data-r>
+          <div class="lg"><img src="img/gto-b.webp" alt="株式会社GTO"></div>
+          <h3>株式会社GTO</h3>
+          <ul><li>アドトラック</li></ul>
+          <p>大型ビジョンを積んだアドトラックで、イベントや催事、お祭りの告知をお手伝いします。</p>
+          <div class="links"><a href="/hp/gto-adtruck/">アドトラック<span>→</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      <div class="mq-item"><svg><use href="#i-new"/></svg><span class="en">CAR SALES</span><small>車販売</small></div>
+      <div class="mq-item"><svg><use href="#i-buy"/></svg><span class="en">CAR BUYING</span><small>車買取</small></div>
+      <div class="mq-item"><svg><use href="#i-rent"/></svg><span class="en">RENT-A-CAR</span><small>レンタカー</small></div>
+      <div class="mq-item"><svg><use href="#i-taxi"/></svg><span class="en">TAXI</span><small>タクシー</small></div>
+      <div class="mq-item"><svg><use href="#i-ad"/></svg><span class="en">AD TRUCK</span><small>アドトラック</small></div>
+      <div class="mq-item"><svg><use href="#i-new"/></svg><span class="en">CAR SALES</span><small>車販売</small></div>
+      <div class="mq-item"><svg><use href="#i-buy"/></svg><span class="en">CAR BUYING</span><small>車買取</small></div>
+      <div class="mq-item"><svg><use href="#i-rent"/></svg><span class="en">RENT-A-CAR</span><small>レンタカー</small></div>
+      <div class="mq-item"><svg><use href="#i-taxi"/></svg><span class="en">TAXI</span><small>タクシー</small></div>
+      <div class="mq-item"><svg><use href="#i-ad"/></svg><span class="en">AD TRUCK</span><small>アドトラック</small></div>
+    </div>
+  </div>
+
+  <section class="sec" id="company">
+    <div class="wrap outline">
+      <div class="ttl" data-r style="flex-direction:column;align-items:flex-start;gap:10px"><span class="en" style="font-size:clamp(32px,4vw,52px)">COMPANY</span><small>会社概要</small></div>
+      <dl class="dl" data-r>
+        <div><dt>会社名</dt><dd>浩洋国際株式会社</dd></div>
+        <div><dt>本社</dt><dd>熊本県菊池郡大津町</dd></div>
+        <div><dt>事業内容</dt><dd>自動車販売・買取／レンタカー事業／建設事業</dd></div>
+        <div><dt>グループ会社</dt><dd>HayateX株式会社（タクシー・レンタカー）<br>株式会社GTO（アドトラック）<br>浩洋国際有限公司（香港・貿易事業）</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cta">
+    <a href="/hp/hayatex-rental/"><span class="en">RESERVE</span><p>レンタカーの空き状況と料金を見る</p><span class="arw">→</span></a>
+    <a href="#group"><span class="en">CONTACT</span><p>各社へのお問い合わせ</p><span class="arw">→</span></a>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-in">
+      <div class="ft-logos"><img src="img/koyo-w.webp" alt="浩洋国際株式会社"><img src="img/hx-w.webp" alt="HayateX株式会社" style="height:26px"><img src="img/gto-w.webp" alt="株式会社GTO" style="height:46px"></div>
+      <div class="ft-nav">
+        <div><b>GROUP</b><a href="#about">私たちについて</a><a href="#strength">私たちの強み</a><a href="#company">会社概要</a></div>
+        <div><b>BUSINESS</b><a href="#business">車販売</a><a href="#business">車買取</a><a href="/hp/hayatex-rental/">レンタカー</a><a href="/hp/hayatex-taxi/">タクシー</a><a href="/hp/gto-adtruck/">アドトラック</a></div>
+        <div><b>SITES</b><a href="/hp/koyo-corporate/">浩洋国際</a><a href="/hp/hayatex-rental/">HayateXレンタカー</a><a href="/hp/gto-adtruck/">GTO アドトラック</a></div>
+      </div>
+    </div>
+    <p class="copy">© KOYO GROUP. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const doc = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  // ローディング → ヒーローの文字を出す
+  const start = () => { doc.classList.add('loaded'); setTimeout(() => doc.classList.add('go'), reduce ? 0 : 700); };
+  if (reduce) start();
+  else { let done = false; const go = () => { if (!done) { done = true; setTimeout(start, 900); } }; addEventListener('load', go); setTimeout(go, 2500); }
+
+  // スクロールで出てくる
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r]').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+
+  // ヘッダー：下にスクロールで隠れ、上で戻る
+  const hd = $('#hd'); let lastY = 0;
+  const pars = [...document.querySelectorAll('[data-speed]')];
+  const track = $('#hzTrack'), hz = $('#strength'), bar = $('#hzBar'), no = $('#hzNo');
+  const wide = matchMedia('(min-width: 961px)');
+  const onScroll = () => {
+    const y = scrollY;
+    hd.classList.toggle('solid', y > 40);
+    hd.classList.toggle('hide', y > lastY && y > 400 && !doc.classList.contains('nav-open'));
+    lastY = y;
+    if (reduce) return;
+    for (const el of pars) {
+      const r = el.getBoundingClientRect();
+      const c = r.top + r.height / 2 - innerHeight / 2;
+      el.style.translate = `0 ${(-c * Number(el.dataset.speed)).toFixed(1)}px`;
+    }
+    if (wide.matches) {
+      const r = hz.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      const max = track.scrollWidth - innerWidth;
+      track.style.transform = `translateX(${(-p * max).toFixed(1)}px)`;
+      bar.style.transform = `scaleX(${p})`;
+      no.textContent = String(Math.min(5, Math.floor(p * 4.999) + 1)).padStart(2, '0');
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // スマホのメニュー
+  const btn = $('#menuBtn');
+  btn.addEventListener('click', () => { const o = doc.classList.toggle('nav-open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); });
+  document.querySelectorAll('.spnav a').forEach((a) => a.addEventListener('click', () => { doc.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); }));
+})();
+</script>
+</body>
+</html>
